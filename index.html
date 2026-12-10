@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW" data-theme="ios">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -7,319 +7,219 @@
   <title>10秒刷卡神算</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
-    /* 主題 1：iOS 錢包極簡白（預設，擺脫 AI 暗黑公版感） */
-    :root[data-theme="ios"] {
-      --bg: #f2f2f7;
-      --surface: #ffffff;
-      --surface-sub: #e5e5ea;
-      --border: rgba(0,0,0,0.08);
-      --border-strong: #007aff;
-      --primary: #007aff;
-      --primary-text: #ffffff;
-      --accent: #059669;
-      --accent-bg: #ecfdf5;
-      --text: #1c1c1e;
-      --muted: #6e6e73;
-      --shadow: 0 2px 10px rgba(0,0,0,0.04);
-      --radius: 16px;
-      --hard-shadow: none;
-    }
-
-    /* 主題 2：日系手帳便當風（Threads 質感文青風） */
-    :root[data-theme="journal"] {
+    :root {
       --bg: #faf7f2;
-      --surface: #ffffff;
-      --surface-sub: #f0ebe1;
-      --border: #292524;
-      --border-strong: #d97706;
-      --primary: #d97706;
-      --primary-text: #ffffff;
-      --accent: #15803d;
-      --accent-bg: #f0fdf4;
-      --text: #1c1917;
-      --muted: #57534e;
-      --shadow: none;
-      --radius: 12px;
+      --paper: #ffffff;
+      --sub: #f3ede2;
+      --ink: #292524;
+      --muted: #6b645c;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
       --hard-shadow: 3px 3px 0px #292524;
-    }
-
-    /* 主題 3：暗黑極客風 */
-    :root[data-theme="dark"] {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-sub: #0f172a;
-      --border: #334155;
-      --border-strong: #38bdf8;
-      --primary: #38bdf8;
-      --primary-text: #0f172a;
-      --accent: #34d399;
-      --accent-bg: #064e3b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --shadow: none;
-      --radius: 14px;
-      --hard-shadow: none;
+      --hard-shadow-sm: 2px 2px 0px #292524;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0; padding: 14px 14px 50px;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
-      background: var(--bg); color: var(--text);
+      margin: 0; padding: 14px 14px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--ink);
+      background-image: radial-gradient(#d6cfc2 1px, transparent 1px);
+      background-size: 16px 16px;
       max-width: 480px; margin-inline: auto;
-      transition: background 0.2s, color 0.2s;
     }
 
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    h1 { font-size: 1.15rem; margin: 0; font-weight: 800; letter-spacing: -0.3px; }
-    .theme-btn {
-      background: var(--surface); color: var(--text); border: 1.5px solid var(--border);
-      padding: 5px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 600;
-      cursor: pointer; box-shadow: var(--hard-shadow);
+    /* 頂部手帳標題列 */
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 6px; }
+    .brand h1 { font-size: 1.15rem; margin: 0; font-weight: 900; letter-spacing: -0.3px; }
+    .wallet-toggle {
+      background: var(--amber-light); color: var(--ink); border: 1.5px solid var(--ink);
+      padding: 6px 11px; border-radius: 10px; font-size: 0.78rem; font-weight: 800;
+      cursor: pointer; box-shadow: var(--hard-shadow-sm); display: flex; align-items: center; gap: 5px;
+    }
+    .wallet-toggle:active { transform: translate(1px, 1px); box-shadow: none; }
+
+    /* 收折式我的皮夾抽屜 */
+    .wallet-drawer {
+      display: none; background: var(--paper); border: 1.5px solid var(--ink);
+      border-radius: 12px; padding: 12px; margin-bottom: 12px;
+      box-shadow: var(--hard-shadow);
+    }
+    .wallet-drawer.open { display: block; animation: slideDown 0.18s ease; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .wallet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .w-card {
+      border: 1.5px solid var(--ink); border-radius: 10px; padding: 8px;
+      background: var(--sub); cursor: pointer; display: flex; align-items: center; gap: 8px;
+      opacity: 0.55; transition: all 0.15s;
+    }
+    .w-card.active {
+      background: var(--paper); opacity: 1; box-shadow: var(--hard-shadow-sm);
+      border-color: var(--ink);
     }
 
-    /* 皮夾選卡列 */
-    .card-box {
-      background: var(--surface); border-radius: var(--radius); padding: 12px;
-      margin-bottom: 12px; border: 1.5px solid var(--border);
-      box-shadow: var(--shadow), var(--hard-shadow);
+    /* 擬真迷你信用卡縮圖（支援真實圖片或漸層卡面） */
+    .mini-card-art {
+      width: 38px; height: 25px; border-radius: 4px; flex-shrink: 0;
+      border: 1px solid rgba(0,0,0,0.25); position: relative; overflow: hidden;
+      display: flex; align-items: flex-end; padding: 2px 4px;
     }
-    .sec-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      font-size: 0.8rem; padding: 6px 11px; border-radius: 99px;
-      background: var(--surface-sub); color: var(--muted); border: 1.5px solid transparent;
-      cursor: pointer; font-weight: 500;
+    .mini-card-art img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+    .mini-chip {
+      width: 7px; height: 5px; background: #fbbf24; border-radius: 1px;
+      position: absolute; top: 5px; left: 5px; opacity: 0.9;
     }
-    .chip.active {
-      background: var(--primary); color: var(--primary-text); font-weight: 700;
-    }
+    .mini-bank { font-size: 6px; color: #fff; font-weight: 800; letter-spacing: 0.3px; z-index: 1; }
+    .w-card-name { font-size: 0.78rem; font-weight: 800; line-height: 1.2; }
 
-    /* 搜尋店家框 */
+    /* 搜尋框 */
     .search-wrap { position: relative; margin-bottom: 10px; }
     .search-input {
-      width: 100%; padding: 12px 14px 12px 38px; font-size: 0.95rem;
-      border-radius: var(--radius); border: 1.5px solid var(--border);
-      background: var(--surface); color: var(--text); outline: none;
-      box-shadow: var(--shadow), var(--hard-shadow);
+      width: 100%; padding: 11px 14px 11px 36px; font-size: 0.92rem; font-weight: 600;
+      border-radius: 12px; border: 1.5px solid var(--ink);
+      background: var(--paper); color: var(--ink); outline: none;
+      box-shadow: var(--hard-shadow-sm);
     }
-    .search-input:focus { border-color: var(--border-strong); }
-    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 0.95rem; }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.9rem; }
 
-    /* 分類快捷篩選標籤 */
+    /* 分類膠囊 */
     .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
       white-space: nowrap; font-size: 0.76rem; padding: 5px 10px; border-radius: 8px;
-      background: var(--surface); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+      background: var(--paper); border: 1.5px solid var(--ink); color: var(--muted);
+      font-weight: 700; cursor: pointer;
     }
-    .tab.active { border-color: var(--border-strong); color: var(--primary); font-weight: 700; }
+    .tab.active { background: var(--ink); color: var(--paper); }
 
-    /* 具體店家按鈕網格 */
-    .merchant-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    /* 商家 LOGO 網格（精簡不佔高度） */
+    .merchant-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .m-btn {
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
-      padding: 10px 6px; text-align: center; color: var(--text); cursor: pointer;
-      box-shadow: var(--shadow); transition: transform 0.1s;
+      background: var(--paper); border: 1.5px solid var(--ink); border-radius: 12px;
+      padding: 10px 6px; text-align: center; color: var(--ink); cursor: pointer;
+      box-shadow: var(--hard-shadow-sm); display: flex; flex-direction: column; align-items: center;
+      transition: transform 0.08s;
     }
-    .m-btn:active { transform: scale(0.96); }
-    .m-btn.selected {
-      border-color: var(--border-strong); background: var(--surface-sub);
+    .m-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+    .m-logo-box {
+      width: 32px; height: 32px; border-radius: 8px; background: #fff;
+      border: 1px solid #e7e5e4; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 5px; overflow: hidden; font-size: 0.78rem; font-weight: 900; color: var(--ink);
+    }
+    .m-logo-box img { width: 24px; height: 24px; object-fit: contain; }
+    .m-name { font-size: 0.78rem; font-weight: 800; line-height: 1.2; }
+
+    /* 底部秒開結果彈窗（免滑動直接看結論＋比較圖） */
+    .sheet-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(28, 25, 23, 0.55);
+      z-index: 90; backdrop-filter: blur(2px);
+    }
+    .sheet-backdrop.show { display: block; }
+
+    .bottom-sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+      max-width: 480px; margin-inline: auto;
+      background: var(--bg); border-top: 2px solid var(--ink);
+      border-left: 2px solid var(--ink); border-right: 2px solid var(--ink);
+      border-radius: 20px 20px 0 0; padding: 16px 16px 28px;
+      transform: translateY(105%); transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      max-height: 88vh; overflow-y: auto;
+    }
+    .bottom-sheet.show { transform: translateY(0); }
+
+    .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .sheet-merchant { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 900; }
+    .close-btn {
+      background: var(--paper); border: 1.5px solid var(--ink); border-radius: 8px;
+      padding: 4px 10px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    }
+
+    /* 主推卡片區塊 */
+    .winner-box {
+      background: var(--green-bg); border: 2px solid var(--ink);
+      border-radius: 14px; padding: 14px; margin-bottom: 12px;
       box-shadow: var(--hard-shadow);
     }
-    .m-icon { font-size: 1.25rem; display: block; margin-bottom: 3px; }
-    .m-name { font-size: 0.8rem; font-weight: 700; display: block; line-height: 1.2; }
-
-    /* 結果卡片 */
-    .result-box { display: none; }
-    .result-box.show { display: block; animation: pop 0.18s ease; }
-    @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-    .best-card {
-      background: var(--accent-bg); border: 2px solid var(--accent);
-      border-radius: var(--radius); padding: 15px; margin-bottom: 12px;
-      box-shadow: var(--hard-shadow);
+    .winner-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .big-card-art {
+      width: 56px; height: 36px; border-radius: 6px; border: 1.5px solid var(--ink);
+      position: relative; overflow: hidden; flex-shrink: 0;
+      display: flex; align-items: flex-end; padding: 3px 5px;
     }
-    .best-tag { font-size: 0.72rem; font-weight: 800; color: var(--accent); }
-    .card-row { display: flex; justify-content: space-between; align-items: baseline; margin: 4px 0 8px; }
-    .card-title { font-size: 1.2rem; font-weight: 800; }
-    .rate-num { font-size: 1.55rem; font-weight: 900; color: var(--accent); }
-    .plan-badge {
-      display: inline-block; background: var(--accent); color: #ffffff;
-      padding: 4px 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; margin-bottom: 8px;
-    }
-    .tip { font-size: 0.84rem; line-height: 1.45; margin: 0; opacity: 0.9; }
+    .big-card-art img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+    .winner-title-wrap { flex: 1; }
+    .winner-label { font-size: 0.72rem; font-weight: 800; color: var(--green); }
+    .winner-name { font-size: 1.15rem; font-weight: 900; }
+    .winner-rate { font-size: 1.6rem; font-weight: 900; color: var(--green); }
 
-    /* 變現推薦卡 */
-    .promo-card {
-      background: var(--surface); border: 1.5px dashed var(--border);
-      border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow);
+    .plan-tag {
+      display: inline-block; background: var(--green); color: #fff;
+      padding: 4px 10px; border-radius: 7px; font-size: 0.82rem; font-weight: 800; margin-bottom: 6px;
     }
-    .promo-head { font-size: 0.92rem; font-weight: 800; margin-bottom: 6px; }
+    .tip-p { font-size: 0.82rem; line-height: 1.45; margin: 0; color: var(--ink); }
+
+    /* 回饋金額視覺化比較圖 */
+    .compare-box {
+      background: var(--paper); border: 1.5px solid var(--ink);
+      border-radius: 14px; padding: 12px; margin-bottom: 12px;
+      box-shadow: var(--hard-shadow-sm);
+    }
+    .compare-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; font-size: 0.78rem; font-weight: 800;
+    }
+    .spend-pills { display: flex; gap: 4px; }
+    .s-pill {
+      border: 1px solid var(--ink); background: var(--sub); padding: 2px 7px;
+      border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .s-pill.active { background: var(--ink); color: var(--paper); }
+
+    .bar-row { margin-bottom: 9px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; margin-bottom: 3px; }
+    .bar-track {
+      width: 100%; height: 14px; background: var(--sub); border-radius: 99px;
+      border: 1px solid var(--ink); overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+    .fill-win { background: #16a34a; }
+    .fill-lose { background: #a8a29e; }
+    .fill-promo { background: #f59e0b; }
+    .earn-badge {
+      background: #dcfce7; color: #15803d; border: 1px solid #15803d;
+      padding: 1px 6px; border-radius: 6px; font-size: 0.72rem; margin-left: 4px;
+    }
+
+    /* 變現推薦行動條 */
+    .promo-strip {
+      background: var(--amber-light); border: 1.5px solid var(--ink);
+      border-radius: 12px; padding: 12px; box-shadow: var(--hard-shadow-sm);
+    }
     .promo-btn {
-      display: block; width: 100%; text-align: center; margin-top: 10px;
-      background: var(--primary); color: var(--primary-text); font-weight: 700;
-      font-size: 0.86rem; padding: 10px; border-radius: 10px; text-decoration: none;
+      display: block; width: 100%; text-align: center; margin-top: 8px;
+      background: var(--amber); color: #fff; border: 1.5px solid var(--ink);
+      font-weight: 900; font-size: 0.86rem; padding: 9px; border-radius: 9px;
+      text-decoration: none; box-shadow: var(--hard-shadow-sm);
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>💳 10秒刷卡神算</h1>
-    <button class="theme-btn" id="themeBtn" onclick="cycleTheme()">🎨 風格：iOS錢包</button>
+    <div class="brand">
+      <h1>📒 10秒刷卡手帳</h1>
+    </div>
+    <button class="wallet-toggle" onclick="toggleWalletDrawer()">
+      <span>👛 我的皮夾 (<span id="ownedCount">0</span>)</span>
+      <span id="drawerArrow">▼</span>
+    </button>
   </header>
 
-  <div class="card-box">
-    <div class="sec-label">👛 我的皮夾（點選持有卡片，自動記憶）</div>
-    <div class="chips" id="walletChips"></div>
-  </div>
-
-  <div class="search-wrap">
-    <span class="search-icon">🔍</span>
-    <input type="text" class="search-input" id="searchInput" placeholder="直接搜店家：PChome、全聯、7-11、酷澎..." oninput="filterMerchants()" />
-  </div>
-
-  <div class="tabs" id="tagTabs"></div>
-  <div class="merchant-grid" id="merchantGrid"></div>
-  <div class="result-box" id="resultBox"></div>
-
-  <script>
-    let db = null;
-    let ownedIds = JSON.parse(localStorage.getItem('my_cards') || 'null');
-    let selectedMerchant = null;
-    let activeTag = '全部';
-
-    const themes = [
-      { id: 'ios', label: '🎨 風格：iOS錢包' },
-      { id: 'journal', label: '🎨 風格：日系手帳' },
-      { id: 'dark', label: '🎨 風格：暗黑極客' }
-    ];
-    let themeIdx = 0;
-
-    function cycleTheme() {
-      themeIdx = (themeIdx + 1) % themes.length;
-      const t = themes[themeIdx];
-      document.documentElement.setAttribute('data-theme', t.id);
-      document.getElementById('themeBtn').textContent = t.label;
-      localStorage.setItem('app_theme', t.id);
-    }
-
-    async function init() {
-      const savedTheme = localStorage.getItem('app_theme');
-      if (savedTheme) {
-        const found = themes.findIndex(x => x.id === savedTheme);
-        if (found >= 0) {
-          themeIdx = found;
-          document.documentElement.setAttribute('data-theme', savedTheme);
-          document.getElementById('themeBtn').textContent = themes[found].label;
-        }
-      }
-
-      const res = await fetch('./cards.json');
-      db = await res.json();
-
-      if (!ownedIds) {
-        ownedIds = db.cards.filter(c => c.defaultOwned).map(c => c.id);
-        localStorage.setItem('my_cards', JSON.stringify(ownedIds));
-      }
-      renderWallet();
-      renderTabs();
-      filterMerchants();
-    }
-
-    function renderWallet() {
-      document.getElementById('walletChips').innerHTML = db.cards.map(c => {
-        const active = ownedIds.includes(c.id) ? 'active' : '';
-        return `<div class="chip ${active}" onclick="toggleCard('${c.id}')">${c.name}</div>`;
-      }).join('');
-    }
-
-    function toggleCard(id) {
-      ownedIds = ownedIds.includes(id) ? ownedIds.filter(x => x !== id) : [...ownedIds, id];
-      localStorage.setItem('my_cards', JSON.stringify(ownedIds));
-      renderWallet();
-      if (selectedMerchant) selectMerchant(selectedMerchant);
-    }
-
-    function renderTabs() {
-      const tags = ['全部', ...new Set(db.merchants.map(m => m.tag))];
-      document.getElementById('tagTabs').innerHTML = tags.map(t => `
-        <button class="tab ${t === activeTag ? 'active' : ''}" onclick="setTag('${t}')">${t}</button>
-      `).join('');
-    }
-
-    function setTag(tag) {
-      activeTag = tag;
-      renderTabs();
-      filterMerchants();
-    }
-
-    function filterMerchants() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = db.merchants.filter(m => {
-        const matchTag = activeTag === '全部' || m.tag === activeTag;
-        const matchText = !q || m.name.toLowerCase().includes(q) || m.tag.includes(q);
-        return matchTag && matchText;
-      });
-
-      document.getElementById('merchantGrid').innerHTML = filtered.map(m => `
-        <button class="m-btn ${selectedMerchant === m.id ? 'selected' : ''}" onclick="selectMerchant('${m.id}')">
-          <span class="m-icon">${m.icon}</span>
-          <span class="m-name">${m.name}</span>
-        </button>
-      `).join('');
-    }
-
-    function selectMerchant(mId) {
-      selectedMerchant = mId;
-      filterMerchants();
-
-      const merchantObj = db.merchants.find(m => m.id === mId);
-      const ownedCards = db.cards.filter(c => ownedIds.includes(c.id) && c.rules[mId]);
-      const unownedCards = db.cards.filter(c => !ownedIds.includes(c.id) && c.rules[mId]);
-
-      ownedCards.sort((a, b) => b.rules[mId].rate - a.rules[mId].rate);
-      unownedCards.sort((a, b) => b.rules[mId].rate - a.rules[mId].rate);
-
-      const bestOwned = ownedCards[0];
-      const bestPromo = unownedCards[0];
-      const box = document.getElementById('resultBox');
-      let html = '';
-
-      if (bestOwned) {
-        const r = bestOwned.rules[mId];
-        html += `
-          <div class="best-card">
-            <div class="best-tag">✅ 「${merchantObj.name}」你錢包裡最推這張</div>
-            <div class="card-row">
-              <span class="card-title">${bestOwned.name}</span>
-              <span class="rate-num">${r.rate}%</span>
-            </div>
-            <div class="plan-badge">⚡ ${r.plan}</div>
-            <p class="tip">${r.tip}</p>
-          </div>
-        `;
-      } else {
-        html += `<div class="promo-card"><p class="tip">請先在上方點選至少一張你持有的信用卡！</p></div>`;
-      }
-
-      if (bestPromo && (!bestOwned || bestPromo.rules[mId].rate > bestOwned.rules[mId].rate)) {
-        const pr = bestPromo.rules[mId];
-        html += `
-          <div class="promo-card">
-            <div class="promo-head">💡 換刷「${bestPromo.name}」可拿 ${pr.rate}%</div>
-            <p class="tip">${pr.tip}<br>🎁 ${bestPromo.affiliateBonus}</p>
-            <a class="promo-btn" href="${bestPromo.affiliateUrl}" target="_blank">前往官方申辦拿好禮 →</a>
-          </div>
-        `;
-      }
-
-      box.innerHTML = html;
-      box.classList.add('show');
-      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    init();
-  </script>
-</body>
-</html>
+  <div class="wallet-drawer" id="walletDrawer">
+    <div style="font
