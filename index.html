@@ -8,70 +8,74 @@
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg: #faf7f2;
+      --bg: #f8f6f2;
       --paper: #ffffff;
-      --sub: #f3ede2;
-      --ink: #292524;
-      --muted: #6b645c;
+      --sub: #f1ede6;
+      --ink: #2c2925;
+      --muted: #78726a;
+      --line: rgba(44, 41, 37, 0.08);
       --amber: #d97706;
-      --amber-light: #fef3c7;
+      --amber-soft: #fef6e7;
       --green: #15803d;
-      --green-bg: #f0fdf4;
-      --hard-shadow: 3px 3px 0px #292524;
-      --hard-shadow-sm: 2px 2px 0px #292524;
+      --green-soft: #effaf3;
+      --shadow-sm: 0 2px 8px rgba(44, 41, 37, 0.04);
+      --shadow-md: 0 6px 20px rgba(44, 41, 37, 0.07);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0; padding: 14px 14px 36px;
+      margin: 0; padding: 16px 16px 40px;
       font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", sans-serif;
       background: var(--bg); color: var(--ink);
-      background-image: radial-gradient(#d6cfc2 1px, transparent 1px);
-      background-size: 16px 16px;
       max-width: 480px; margin-inline: auto;
     }
 
+    /* 頂部乾淨標題列 */
     header {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 6px; }
-    .brand h1 { font-size: 1.15rem; margin: 0; font-weight: 900; letter-spacing: -0.3px; }
-    .ver-pill { font-size: 0.68rem; background: var(--paper); border: 1px solid var(--ink); padding: 2px 6px; border-radius: 6px; font-weight: 800; }
+    .brand { display: flex; align-items: center; gap: 7px; }
+    .brand h1 { font-size: 1.15rem; margin: 0; font-weight: 800; letter-spacing: -0.2px; }
+    .ver-pill {
+      font-size: 0.68rem; background: var(--sub); color: var(--muted);
+      padding: 2px 7px; border-radius: 99px; font-weight: 700;
+    }
     .wallet-toggle {
-      background: var(--amber-light); color: var(--ink); border: 1.5px solid var(--ink);
-      padding: 6px 11px; border-radius: 10px; font-size: 0.78rem; font-weight: 800;
-      cursor: pointer; box-shadow: var(--hard-shadow-sm); display: flex; align-items: center; gap: 5px;
+      background: var(--paper); color: var(--ink); border: 1px solid var(--line);
+      padding: 7px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 5px;
     }
-    .wallet-toggle:active { transform: translate(1px, 1px); box-shadow: none; }
+    .wallet-toggle:active { transform: scale(0.97); }
 
-    /* 收折式我的皮夾抽屜（支援連續多選＋快搜卡名） */
+    /* 收折式我的皮夾抽屜（無粗框極簡風） */
     .wallet-drawer {
-      display: none; background: var(--paper); border: 1.5px solid var(--ink);
-      border-radius: 12px; padding: 12px; margin-bottom: 12px;
-      box-shadow: var(--hard-shadow);
+      display: none; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 16px; padding: 14px; margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
     }
     .wallet-drawer.open { display: block; animation: slideDown 0.18s ease; }
     @keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
     .card-filter {
-      width: 100%; padding: 7px 10px; font-size: 0.82rem; border-radius: 8px;
-      border: 1.5px solid var(--ink); background: var(--sub); margin: 8px 0; outline: none;
+      width: 100%; padding: 8px 12px; font-size: 0.82rem; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      margin: 8px 0 10px; outline: none;
     }
-    .wallet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; max-height: 240px; overflow-y: auto; padding-right: 2px; }
+    .wallet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-height: 240px; overflow-y: auto; }
     .w-card {
-      border: 1.5px solid var(--ink); border-radius: 10px; padding: 7px;
-      background: var(--sub); cursor: pointer; display: flex; align-items: center; gap: 7px;
-      opacity: 0.55; transition: all 0.12s; user-select: none;
+      border: 1px solid transparent; border-radius: 12px; padding: 8px;
+      background: var(--bg); cursor: pointer; display: flex; align-items: center; gap: 8px;
+      opacity: 0.52; transition: opacity 0.15s, background 0.15s; user-select: none;
     }
     .w-card.active {
-      background: var(--paper); opacity: 1; box-shadow: var(--hard-shadow-sm);
-      border-color: var(--ink);
+      background: var(--amber-soft); opacity: 1;
+      border-color: rgba(217, 119, 6, 0.35);
     }
 
     .mini-card-art {
       width: 34px; height: 22px; border-radius: 4px; flex-shrink: 0;
-      border: 1px solid rgba(0,0,0,0.25); position: relative; overflow: hidden;
-      display: flex; align-items: flex-end; padding: 2px 3px;
+      position: relative; overflow: hidden;
+      display: flex; align-items: flex-end; padding: 2px 4px;
     }
     .mini-card-art img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
     .mini-chip {
@@ -79,52 +83,91 @@
       position: absolute; top: 4px; left: 4px; opacity: 0.9;
     }
     .mini-bank { font-size: 5.5px; color: #fff; font-weight: 800; letter-spacing: 0.2px; z-index: 1; }
-    .w-card-name { font-size: 0.74rem; font-weight: 800; line-height: 1.2; }
+    .w-card-name { font-size: 0.75rem; font-weight: 700; line-height: 1.25; }
 
     /* 搜尋框 */
-    .search-wrap { position: relative; margin-bottom: 10px; }
+    .search-wrap { position: relative; margin-bottom: 14px; }
     .search-input {
-      width: 100%; padding: 11px 14px 11px 36px; font-size: 0.92rem; font-weight: 600;
-      border-radius: 12px; border: 1.5px solid var(--ink);
+      width: 100%; padding: 12px 14px 12px 38px; font-size: 0.92rem; font-weight: 500;
+      border-radius: 14px; border: 1px solid var(--line);
       background: var(--paper); color: var(--ink); outline: none;
-      box-shadow: var(--hard-shadow-sm);
+      box-shadow: var(--shadow-sm);
     }
-    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.9rem; }
+    .search-input:focus { border-color: rgba(217, 119, 6, 0.5); }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 0.9rem; opacity: 0.6; }
 
-    /* 分類膠囊 */
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; scrollbar-width: none; }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab {
-      white-space: nowrap; font-size: 0.76rem; padding: 5px 10px; border-radius: 8px;
-      background: var(--paper); border: 1.5px solid var(--ink); color: var(--muted);
-      font-weight: 700; cursor: pointer;
+    /* 區塊標題 */
+    .section-title {
+      font-size: 0.76rem; font-weight: 700; color: var(--muted);
+      margin: 0 0 8px 2px; display: flex; justify-content: space-between; align-items: center;
     }
-    .tab.active { background: var(--ink); color: var(--paper); }
 
-    /* 商家 LOGO 網格 */
+    /* 個人最常點 & 社群熱門橫向快捷列 */
+    .quick-strip {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .quick-strip::-webkit-scrollbar { display: none; }
+    .q-pill {
+      flex-shrink: 0; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 99px; padding: 6px 12px 6px 7px;
+      display: flex; align-items: center; gap: 7px; cursor: pointer;
+      box-shadow: var(--shadow-sm); font-size: 0.8rem; font-weight: 700; color: var(--ink);
+    }
+    .q-pill:active { transform: scale(0.96); }
+    .q-tag {
+      font-size: 0.65rem; padding: 1px 6px; border-radius: 99px; font-weight: 700;
+    }
+    .q-tag.personal { background: var(--green-soft); color: var(--green); }
+    .q-tag.hot { background: var(--amber-soft); color: var(--amber); }
+
+    /* 第一層：大分類導航格 */
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
+    }
+    .cat-card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+      padding: 10px 4px; text-align: center; cursor: pointer;
+      box-shadow: var(--shadow-sm); transition: all 0.15s;
+    }
+    .cat-card.active {
+      background: var(--ink); color: var(--paper); border-color: var(--ink);
+    }
+    .cat-icon { font-size: 1.2rem; display: block; margin-bottom: 3px; }
+    .cat-name { font-size: 0.74rem; font-weight: 700; display: block; }
+
+    /* 第二層：展開的具體店家（清爽無粗框） */
+    .sub-panel {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+      padding: 12px; box-shadow: var(--shadow-sm);
+    }
     .merchant-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .m-btn {
-      background: var(--paper); border: 1.5px solid var(--ink); border-radius: 12px;
+      background: var(--bg); border: 1px solid transparent; border-radius: 12px;
       padding: 10px 6px; text-align: center; color: var(--ink); cursor: pointer;
-      box-shadow: var(--hard-shadow-sm); display: flex; flex-direction: column; align-items: center;
-      transition: transform 0.08s;
+      display: flex; flex-direction: column; align-items: center;
+      transition: background 0.12s, transform 0.08s;
     }
-    .m-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+    .m-btn:active { transform: scale(0.96); background: var(--sub); }
     .m-logo-box {
-      width: 34px; height: 34px; border-radius: 9px; background: #fff;
-      border: 1.5px solid #e7e5e4; display: flex; align-items: center; justify-content: center;
-      margin-bottom: 5px; overflow: hidden; font-size: 0.85rem; font-weight: 900; position: relative;
+      width: 32px; height: 32px; border-radius: 9px; background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 6px; overflow: hidden; position: relative;
     }
-    .m-logo-box img { width: 24px; height: 24px; object-fit: contain; z-index: 2; background: #fff; }
+    .m-logo-box.sm { width: 22px; height: 22px; border-radius: 6px; margin-bottom: 0; }
+    .m-logo-box img { width: 22px; height: 22px; object-fit: contain; z-index: 2; background: #fff; }
+    .m-logo-box.sm img { width: 16px; height: 16px; }
     .m-badge-text {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      font-size: 0.82rem; font-weight: 900; color: #fff; z-index: 1;
+      font-size: 0.78rem; font-weight: 800; color: #fff; z-index: 1;
     }
-    .m-name { font-size: 0.78rem; font-weight: 800; line-height: 1.2; }
+    .m-logo-box.sm .m-badge-text { font-size: 0.62rem; }
+    .m-name { font-size: 0.78rem; font-weight: 700; line-height: 1.25; }
 
-    /* 底部秒開結果彈窗 */
+    /* 底部秒開結果抽屜（無粗黑框乾淨版） */
     .sheet-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(28, 25, 23, 0.55);
+      display: none; position: fixed; inset: 0; background: rgba(44, 41, 37, 0.38);
       z-index: 90; backdrop-filter: blur(2px);
     }
     .sheet-backdrop.show { display: block; }
@@ -132,88 +175,93 @@
     .bottom-sheet {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
       max-width: 480px; margin-inline: auto;
-      background: var(--bg); border-top: 2px solid var(--ink);
-      border-left: 2px solid var(--ink); border-right: 2px solid var(--ink);
-      border-radius: 20px 20px 0 0; padding: 16px 16px 28px;
+      background: var(--bg);
+      border-radius: 22px 22px 0 0; padding: 18px 16px 30px;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.12);
       transform: translateY(105%); transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
       max-height: 88vh; overflow-y: auto;
     }
     .bottom-sheet.show { transform: translateY(0); }
 
-    .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .sheet-merchant { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 900; }
+    .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .sheet-merchant { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 800; }
     .close-btn {
-      background: var(--paper); border: 1.5px solid var(--ink); border-radius: 8px;
-      padding: 4px 10px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 99px;
+      padding: 5px 12px; font-size: 0.78rem; font-weight: 700; color: var(--muted); cursor: pointer;
     }
 
     /* 主推卡片區塊 */
     .winner-box {
-      background: var(--green-bg); border: 2px solid var(--ink);
-      border-radius: 14px; padding: 14px; margin-bottom: 12px;
-      box-shadow: var(--hard-shadow);
+      background: var(--green-soft); border: 1px solid rgba(21, 128, 61, 0.2);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
     }
     .winner-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
     .big-card-art {
-      width: 56px; height: 36px; border-radius: 6px; border: 1.5px solid var(--ink);
+      width: 54px; height: 34px; border-radius: 6px;
       position: relative; overflow: hidden; flex-shrink: 0;
       display: flex; align-items: flex-end; padding: 3px 5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
     .big-card-art img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
     .winner-title-wrap { flex: 1; }
-    .winner-label { font-size: 0.72rem; font-weight: 800; color: var(--green); }
-    .winner-name { font-size: 1.1rem; font-weight: 900; }
+    .winner-label { font-size: 0.72rem; font-weight: 700; color: var(--green); }
+    .winner-name { font-size: 1.1rem; font-weight: 800; }
     .winner-rate { font-size: 1.55rem; font-weight: 900; color: var(--green); }
 
     .plan-tag {
       display: inline-block; background: var(--green); color: #fff;
-      padding: 4px 10px; border-radius: 7px; font-size: 0.82rem; font-weight: 800; margin-bottom: 6px;
+      padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px;
     }
-    .tip-p { font-size: 0.82rem; line-height: 1.45; margin: 0; color: var(--ink); }
+    .tip-p { font-size: 0.82rem; line-height: 1.5; margin: 0; color: var(--ink); }
 
-    /* 回饋金額視覺化比較圖 */
+    /* 回饋金額視覺化比較圖（含 500/3000/10000 + 自訂輸入） */
     .compare-box {
-      background: var(--paper); border: 1.5px solid var(--ink);
-      border-radius: 14px; padding: 12px; margin-bottom: 12px;
-      box-shadow: var(--hard-shadow-sm);
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 16px; padding: 13px; margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
     }
     .compare-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 10px; font-size: 0.78rem; font-weight: 800;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      margin-bottom: 11px; font-size: 0.76rem; font-weight: 700; flex-wrap: wrap;
     }
-    .spend-pills { display: flex; gap: 4px; }
+    .spend-controls { display: flex; align-items: center; gap: 4px; }
     .s-pill {
-      border: 1px solid var(--ink); background: var(--sub); padding: 2px 7px;
-      border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      padding: 4px 8px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
     }
-    .s-pill.active { background: var(--ink); color: var(--paper); }
+    .s-pill.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .custom-spend-input {
+      width: 68px; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--ink); font-size: 0.74rem; font-weight: 700;
+      text-align: right; outline: none;
+    }
+    .custom-spend-input:focus { border-color: var(--amber); background: var(--paper); }
 
-    .bar-row { margin-bottom: 9px; }
+    .bar-row { margin-bottom: 10px; }
     .bar-row:last-child { margin-bottom: 0; }
-    .bar-meta { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; margin-bottom: 3px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
     .bar-track {
-      width: 100%; height: 14px; background: var(--sub); border-radius: 99px;
-      border: 1px solid var(--ink); overflow: hidden;
+      width: 100%; height: 10px; background: var(--sub); border-radius: 99px; overflow: hidden;
     }
-    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
     .fill-win { background: #16a34a; }
-    .fill-lose { background: #a8a29e; }
+    .fill-lose { background: #c7c2ba; }
     .fill-promo { background: #f59e0b; }
     .earn-badge {
-      background: #dcfce7; color: #15803d; border: 1px solid #15803d;
-      padding: 1px 6px; border-radius: 6px; font-size: 0.72rem; margin-left: 4px;
+      background: var(--green-soft); color: var(--green);
+      padding: 1px 6px; border-radius: 6px; font-size: 0.72rem; margin-left: 4px; font-weight: 800;
     }
 
     /* 變現推薦行動條 */
     .promo-strip {
-      background: var(--amber-light); border: 1.5px solid var(--ink);
-      border-radius: 12px; padding: 12px; box-shadow: var(--hard-shadow-sm);
+      background: var(--amber-soft); border: 1px solid rgba(217, 119, 6, 0.25);
+      border-radius: 14px; padding: 12px;
     }
     .promo-btn {
-      display: block; width: 100%; text-align: center; margin-top: 8px;
-      background: var(--amber); color: #fff; border: 1.5px solid var(--ink);
-      font-weight: 900; font-size: 0.86rem; padding: 9px; border-radius: 9px;
-      text-decoration: none; box-shadow: var(--hard-shadow-sm);
+      display: block; width: 100%; text-align: center; margin-top: 9px;
+      background: var(--amber); color: #fff;
+      font-weight: 700; font-size: 0.85rem; padding: 10px; border-radius: 10px;
+      text-decoration: none;
     }
   </style>
 </head>
@@ -231,8 +279,8 @@
 
   <div class="wallet-drawer" id="walletDrawer">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span style="font-size:0.75rem; font-weight:800; color:var(--muted);">連續點選你持有的卡片（自動記憶）：</span>
-      <button onclick="toggleWalletDrawer()" style="border:1px solid var(--ink); background:var(--sub); border-radius:6px; font-size:0.72rem; font-weight:800; padding:2px 8px; cursor:pointer;">完成</button>
+      <span style="font-size:0.75rem; font-weight:700; color:var(--muted);">點選持有卡片（關閉後自動置頂排序）：</span>
+      <button onclick="toggleWalletDrawer()" style="border:none; background:var(--ink); color:#fff; border-radius:8px; font-size:0.72rem; font-weight:700; padding:4px 10px; cursor:pointer;">完成</button>
     </div>
     <input type="text" class="card-filter" id="cardSearchInput" placeholder="搜尋銀行或卡名（如：玉山、富邦、CUBE）..." oninput="renderWallet()" />
     <div class="wallet-grid" id="walletGrid"></div>
@@ -240,11 +288,27 @@
 
   <div class="search-wrap">
     <span class="search-icon">🔍</span>
-    <input type="text" class="search-input" id="searchInput" placeholder="直接點店家或輸入：PChome、好市多、7-11..." oninput="filterMerchants()" />
+    <input type="text" class="search-input" id="searchInput" placeholder="直接搜店家：PChome、蝦皮、全聯、7-11..." oninput="onSearchInput()" />
   </div>
 
-  <div class="tabs" id="tagTabs"></div>
-  <div class="merchant-grid" id="merchantGrid"></div>
+  <!-- 熱門與個人最常使用快捷列 -->
+  <div class="section-title">
+    <span>🔥 常用與大家都在刷</span>
+    <span style="font-size:0.68rem; font-weight:500;">點擊秒看攻略</span>
+  </div>
+  <div class="quick-strip" id="quickStrip"></div>
+
+  <!-- 第一層：大分類選擇（不再一次炸出所有店家） -->
+  <div class="section-title" id="catTitle">
+    <span>📂 選擇消費場景分類</span>
+  </div>
+  <div class="cat-grid" id="catGrid"></div>
+
+  <!-- 第二層：該分類下的具體店家 -->
+  <div class="sub-panel">
+    <div class="section-title" id="subPanelTitle" style="margin-bottom:10px;"></div>
+    <div class="merchant-grid" id="merchantGrid"></div>
+  </div>
 
   <div class="sheet-backdrop" id="backdrop" onclick="closeSheet()"></div>
   <div class="bottom-sheet" id="bottomSheet">
@@ -256,33 +320,41 @@
   </div>
 
   <script>
-    // 版本號：每次你更新資料庫時只要改這個字串，手機主畫面 APP 就會自動刷新成最新版！
-    const APP_VERSION = "2026.12.v4";
+    const APP_VERSION = "2026.12.v5";
 
-    // ================= 信用卡與店家資料庫（未來維護只要改這裡） =================
-    // 商家說明：若要自訂上傳 LOGO，把圖片傳到 GitHub 並在 logoUrl 填入 "./檔名.png" 即可覆蓋自動抓取！
     const db = {
+      "categories": [
+        { "id": "網購", "name": "網購電商", "icon": "🛒" },
+        { "id": "超商", "name": "超商超市", "icon": "🏪" },
+        { "id": "餐飲", "name": "餐飲外送", "icon": "🍜" },
+        { "id": "行動支付", "name": "行動支付", "icon": "📱" },
+        { "id": "交通", "name": "交通加油", "icon": "⛽" },
+        { "id": "百貨", "name": "百貨服飾", "icon": "🛍️" },
+        { "id": "旅遊", "name": "旅遊訂房", "icon": "✈️" },
+        { "id": "海外", "name": "海外實體", "icon": "🇯🇵" }
+      ],
+      "communityHotIds": ["shopee", "momo", "711", "japan"],
       "merchants": [
         { "id": "pchome", "name": "PChome 24h", "tag": "網購", "domain": "24h.pchome.com.tw", "logoUrl": "", "badgeColor": "#e11d48", "defaultSpend": 3000 },
-        { "id": "shopee", "name": "蝦皮購物", "tag": "網購", "domain": "shopee.tw", "logoUrl": "", "badgeColor": "#ea580c", "defaultSpend": 1500 },
+        { "id": "shopee", "name": "蝦皮購物", "tag": "網購", "domain": "shopee.tw", "logoUrl": "", "badgeColor": "#ea580c", "defaultSpend": 3000 },
         { "id": "momo", "name": "momo 購物", "tag": "網購", "domain": "momoshop.com.tw", "logoUrl": "", "badgeColor": "#db2777", "defaultSpend": 3000 },
-        { "id": "coupang", "name": "酷澎 Coupang", "tag": "網購", "domain": "tw.coupang.com", "logoUrl": "", "badgeColor": "#dc2626", "defaultSpend": 1500 },
-        { "id": "711", "name": "7-ELEVEN", "tag": "超商", "domain": "7-11.com.tw", "logoUrl": "", "badgeColor": "#15803d", "defaultSpend": 150 },
-        { "id": "family", "name": "全家超商", "tag": "超商", "domain": "family.com.tw", "logoUrl": "", "badgeColor": "#0284c7", "defaultSpend": 150 },
-        { "id": "pxmart", "name": "全聯福利中心", "tag": "超市", "domain": "pxmart.com.tw", "logoUrl": "", "badgeColor": "#1d4ed8", "defaultSpend": 800 },
-        { "id": "costco", "name": "好市多 Costco", "tag": "超市", "domain": "costco.com.tw", "logoUrl": "", "badgeColor": "#b91c1c", "defaultSpend": 4000 },
+        { "id": "coupang", "name": "酷澎 Coupang", "tag": "網購", "domain": "tw.coupang.com", "logoUrl": "", "badgeColor": "#dc2626", "defaultSpend": 3000 },
+        { "id": "711", "name": "7-ELEVEN", "tag": "超商", "domain": "7-11.com.tw", "logoUrl": "", "badgeColor": "#15803d", "defaultSpend": 500 },
+        { "id": "family", "name": "全家超商", "tag": "超商", "domain": "family.com.tw", "logoUrl": "", "badgeColor": "#0284c7", "defaultSpend": 500 },
+        { "id": "pxmart", "name": "全聯福利中心", "tag": "超商", "domain": "pxmart.com.tw", "logoUrl": "", "badgeColor": "#1d4ed8", "defaultSpend": 500 },
+        { "id": "costco", "name": "好市多 Costco", "tag": "超商", "domain": "costco.com.tw", "logoUrl": "", "badgeColor": "#b91c1c", "defaultSpend": 3000 },
+        { "id": "ubereats", "name": "Uber Eats", "tag": "餐飲", "domain": "ubereats.com", "logoUrl": "", "badgeColor": "#15803d", "defaultSpend": 500 },
+        { "id": "foodpanda", "name": "foodpanda", "tag": "餐飲", "domain": "foodpanda.com.tw", "logoUrl": "", "badgeColor": "#e11d48", "defaultSpend": 500 },
+        { "id": "starbucks", "name": "星巴克", "tag": "餐飲", "domain": "starbucks.com.tw", "logoUrl": "", "badgeColor": "#065f46", "defaultSpend": 500 },
+        { "id": "restaurant", "name": "一般餐廳", "tag": "餐飲", "domain": "inline.app", "logoUrl": "", "badgeColor": "#d97706", "defaultSpend": 3000 },
         { "id": "linepay", "name": "LINE Pay", "tag": "行動支付", "domain": "pay.line.me", "logoUrl": "", "badgeColor": "#16a34a", "defaultSpend": 500 },
-        { "id": "ubereats", "name": "Uber Eats", "tag": "外送", "domain": "ubereats.com", "logoUrl": "", "badgeColor": "#15803d", "defaultSpend": 400 },
-        { "id": "foodpanda", "name": "foodpanda", "tag": "外送", "domain": "foodpanda.com.tw", "logoUrl": "", "badgeColor": "#e11d48", "defaultSpend": 400 },
-        { "id": "starbucks", "name": "星巴克", "tag": "餐飲", "domain": "starbucks.com.tw", "logoUrl": "", "badgeColor": "#065f46", "defaultSpend": 200 },
-        { "id": "restaurant", "name": "一般餐廳", "tag": "餐飲", "domain": "inline.app", "logoUrl": "", "badgeColor": "#d97706", "defaultSpend": 1200 },
-        { "id": "cpc", "name": "中油加油", "tag": "交通", "domain": "cpc.com.tw", "logoUrl": "", "badgeColor": "#0369a1", "defaultSpend": 1000 },
-        { "id": "thsr", "name": "台灣高鐵", "tag": "交通", "domain": "thsrc.com.tw", "logoUrl": "", "badgeColor": "#c2410c", "defaultSpend": 1500 },
-        { "id": "uber", "name": "Uber 叫車", "tag": "交通", "domain": "uber.com", "logoUrl": "", "badgeColor": "#18181b", "defaultSpend": 350 },
-        { "id": "skm", "name": "新光三越", "tag": "百貨", "domain": "skm.com.tw", "logoUrl": "", "badgeColor": "#be123c", "defaultSpend": 5000 },
-        { "id": "feds", "name": "遠百 / SOGO", "tag": "百貨", "domain": "feds.com.tw", "logoUrl": "", "badgeColor": "#1e40af", "defaultSpend": 5000 },
-        { "id": "uniqlo", "name": "UNIQLO", "tag": "百貨", "domain": "uniqlo.com", "logoUrl": "", "badgeColor": "#dc2626", "defaultSpend": 2000 },
-        { "id": "agoda", "name": "Agoda 訂房", "tag": "旅遊", "domain": "agoda.com", "logoUrl": "", "badgeColor": "#2563eb", "defaultSpend": 8000 },
+        { "id": "cpc", "name": "中油加油", "tag": "交通", "domain": "cpc.com.tw", "logoUrl": "", "badgeColor": "#0369a1", "defaultSpend": 500 },
+        { "id": "thsr", "name": "台灣高鐵", "tag": "交通", "domain": "thsrc.com.tw", "logoUrl": "", "badgeColor": "#c2410c", "defaultSpend": 3000 },
+        { "id": "uber", "name": "Uber 叫車", "tag": "交通", "domain": "uber.com", "logoUrl": "", "badgeColor": "#18181b", "defaultSpend": 500 },
+        { "id": "skm", "name": "新光三越", "tag": "百貨", "domain": "skm.com.tw", "logoUrl": "", "badgeColor": "#be123c", "defaultSpend": 3000 },
+        { "id": "feds", "name": "遠百 / SOGO", "tag": "百貨", "domain": "feds.com.tw", "logoUrl": "", "badgeColor": "#1e40af", "defaultSpend": 3000 },
+        { "id": "uniqlo", "name": "UNIQLO", "tag": "百貨", "domain": "uniqlo.com", "logoUrl": "", "badgeColor": "#dc2626", "defaultSpend": 3000 },
+        { "id": "agoda", "name": "Agoda 訂房", "tag": "旅遊", "domain": "agoda.com", "logoUrl": "", "badgeColor": "#2563eb", "defaultSpend": 10000 },
         { "id": "klook", "name": "Klook 旅遊", "tag": "旅遊", "domain": "klook.com", "logoUrl": "", "badgeColor": "#ea580c", "defaultSpend": 3000 },
         { "id": "japan", "name": "日本實體店", "tag": "海外", "domain": "jnto.go.jp", "logoUrl": "", "badgeColor": "#dc2626", "defaultSpend": 10000 },
         { "id": "korea", "name": "韓國實體店", "tag": "海外", "domain": "visitkorea.or.kr", "logoUrl": "", "badgeColor": "#1d4ed8", "defaultSpend": 10000 }
@@ -368,7 +440,6 @@
           "rules": {
             "711": { "rate": 7.0, "plan": "統一集團踩點加碼", "tip": "7-ELEVEN 消費享基礎＋統一集團指定品牌踩點疊加最高 7% OPENPOINT 回饋。" },
             "starbucks": { "rate": 7.0, "plan": "統一集團踩點加碼", "tip": "星巴克屬統一集團核心通路，達成指定任務最高享 7% 回饋。" },
-            "linepay": { "rate": 1.0, "plan": "國內一般消費 1%", "tip": "一般消費 1% OPENPOINT，主力集中在統一集團通路與海外。" },
             "japan": { "rate": 3.0, "plan": "海外實體消費 3%", "tip": "海外實體刷卡享 3% 回饋無上限（日韓泰指定加碼更優）。" },
             "korea": { "rate": 3.0, "plan": "海外實體消費 3%", "tip": "韓國實體刷卡享 3% 回饋無上限。" }
           }
@@ -383,7 +454,7 @@
           "affiliateUrl": "https://www.ctbcbank.com/",
           "affiliateBonus": "中國信託官網｜LINE Points 指定通路回饋",
           "rules": {
-            "linepay": { "rate": 1.0, "plan": "一般消費 1% LP", "tip": "國內一般消費 1% LINE Points 無上限，指定飯店/旅遊/特約店最高享 5%~15%。" },
+            "linepay": { "rate": 1.0, "plan": "一般消費 1% LP", "tip": "國內一般消費 1% LINE Points 無上限，指定飯店/旅遊特約店最高享 5%~15%。" },
             "agoda": { "rate": 5.0, "plan": "專屬訂房網頁加碼", "tip": "透過中信 LINE Pay 卡專屬訂房連結預訂享加碼回饋。" },
             "japan": { "rate": 2.8, "plan": "海外消費 2.8% LP", "tip": "海外消費享 2.8% LINE Points 回饋無上限。" },
             "korea": { "rate": 2.8, "plan": "海外消費 2.8% LP", "tip": "韓國消費享 2.8% LINE Points 回饋無上限。" }
@@ -412,8 +483,7 @@
           "affiliateUrl": "https://www.fubon.com/banking/",
           "affiliateBonus": "台北富邦官網｜好市多賣場與加油必備",
           "rules": {
-            "costco": { "rate": 2.0, "plan": "好市多賣場 2% / 線上 3%", "tip": "好市多實體賣場刷卡享 2% 好多金無上限；好市多線上購物享 3% 無上限；好市多自助加油享 3%。" },
-            "cpc": { "rate": 1.0, "plan": "一般消費 1%", "tip": "一般加油僅 1%，好市多加油站才享 3%（每月上限 200 元）。" }
+            "costco": { "rate": 2.0, "plan": "好市多賣場 2% / 線上 3%", "tip": "好市多實體賣場刷卡享 2% 好多金無上限；好市多線上購物享 3% 無上限；好市多自助加油享 3%。" }
           }
         },
         {
@@ -427,8 +497,7 @@
           "affiliateBonus": "台北富邦官網｜日韓泰旅遊最高 3%~6%",
           "rules": {
             "japan": { "rate": 3.0, "plan": "日韓泰旅遊 3%＋登錄加碼", "tip": "日本實體消費享 3% 無上限，搭配當季登錄活動與指定交通卡/藥妝最高可達 6%。" },
-            "korea": { "rate": 3.0, "plan": "日韓泰旅遊 3%＋登錄加碼", "tip": "韓國實體消費享 3% 無上限，搭配當地指定通路登錄再加碼。" },
-            "linepay": { "rate": 1.0, "plan": "國內一般消費 1%", "tip": "國內一般消費 1% 無上限。" }
+            "korea": { "rate": 3.0, "plan": "日韓泰旅遊 3%＋登錄加碼", "tip": "韓國實體消費享 3% 無上限，搭配當地指定通路登錄再加碼。" }
           }
         },
         {
@@ -506,8 +575,7 @@
           "affiliateBonus": "星展銀行官網｜海外指定地區最高 5%",
           "rules": {
             "japan": { "rate": 5.0, "plan": "日韓泰歐美實體 5%", "tip": "日本實體刷卡享 1.2% 無上限＋3.8% 加碼（合計 5%，留意每期加碼上限）。" },
-            "korea": { "rate": 5.0, "plan": "日韓泰歐美實體 5%", "tip": "韓國實體刷卡享最高 5% 回饋。" },
-            "linepay": { "rate": 1.2, "plan": "國內一般消費 1.2%", "tip": "國內一般消費 1.2% 現金積點無上限。" }
+            "korea": { "rate": 5.0, "plan": "日韓泰歐美實體 5%", "tip": "韓國實體刷卡享最高 5% 回饋。" }
           }
         },
         {
@@ -560,8 +628,8 @@
           "affiliateUrl": "https://card.ubot.com.tw/",
           "affiliateBonus": "聯邦銀行官網｜日本 QUICPay 最高 4%~10%",
           "rules": {
-            "japan": { "rate": 4.0, "plan": "日本消費 2.5%＋QUICPay 加碼", "tip": "吉鶴卡日幣消費 2.5% 無上限，綁定 Apple Pay 使用 QUICPay 感應再加碼 1.5%（合計 4%，新戶或指定日系名店更高）。" },
-            "uniqlo": { "rate": 4.0, "plan": "國內指定日系名店加碼", "tip": "吉鶴卡於國內指定日系品牌（UNIQLO、GU、無印良品、大創等）享加碼回饋。" },
+            "japan": { "rate": 4.0, "plan": "日本消費 2.5%＋QUICPay 加碼", "tip": "吉鶴卡日幣消費 2.5% 無上限，綁定 Apple Pay 使用 QUICPay 感應再加碼 1.5%（合計 4%）。" },
+            "uniqlo": { "rate": 4.0, "plan": "國內指定日系名店加碼", "tip": "吉鶴卡於國內指定日系品牌（UNIQLO、GU、無印良品等）享加碼回饋。" },
             "linepay": { "rate": 1.3, "plan": "賴點卡國內一般消費", "tip": "聯邦賴點卡綁定聯邦帳戶自扣享國內一般消費 1.3% LINE Points 無上限。" }
           }
         },
@@ -659,9 +727,8 @@
         }
       ]
     };
-    // =========================================================================
 
-    // 自動檢查版本並強制刷新快取
+    // 自動版本更新機制
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
     }
@@ -674,24 +741,43 @@
     }
 
     let ownedIds = JSON.parse(localStorage.getItem('my_cards') || 'null');
-    let activeTag = '全部';
+    let usageStats = JSON.parse(localStorage.getItem('merchant_usage') || '{}');
+    let walletOrder = [];
+    let activeCat = '網購';
     let currentMerchantId = null;
     let customSpend = null;
+    let isSheetOpen = false;
 
     function init() {
       if (!ownedIds || !Array.isArray(ownedIds) || ownedIds.length === 0) {
         ownedIds = db.cards.filter(c => c.defaultOwned).map(c => c.id);
         localStorage.setItem('my_cards', JSON.stringify(ownedIds));
       }
+      sortWalletOrder();
       renderWallet();
-      renderTabs();
-      filterMerchants();
+      renderQuickStrip();
+      renderCategories();
+      renderMerchants();
+    }
+
+    // 只有在初始化與關閉皮夾時才重新排序，避免點選當下畫面跳動
+    function sortWalletOrder() {
+      walletOrder = [...db.cards].sort((a, b) => {
+        const aOwn = ownedIds.includes(a.id) ? 1 : 0;
+        const bOwn = ownedIds.includes(b.id) ? 1 : 0;
+        return bOwn - aOwn;
+      });
     }
 
     function toggleWalletDrawer() {
       const d = document.getElementById('walletDrawer');
       const open = d.classList.toggle('open');
       document.getElementById('drawerArrow').textContent = open ? '▲' : '▼';
+      if (!open) {
+        // 關閉皮夾時才把剛勾選的卡片整理到最頂端，下次開啟即在最上方
+        sortWalletOrder();
+        renderWallet();
+      }
     }
 
     function renderCardArt(card, isBig) {
@@ -709,14 +795,9 @@
     function renderWallet() {
       document.getElementById('ownedCount').textContent = ownedIds.length;
       const q = (document.getElementById('cardSearchInput')?.value || '').trim().toLowerCase();
-      // 已勾選的卡片自動排在最前面，方便查看
-      const sorted = [...db.cards].sort((a, b) => {
-        const aOwn = ownedIds.includes(a.id) ? 1 : 0;
-        const bOwn = ownedIds.includes(b.id) ? 1 : 0;
-        return bOwn - aOwn;
-      }).filter(c => !q || c.name.toLowerCase().includes(q) || c.bank.toLowerCase().includes(q));
+      const list = walletOrder.filter(c => !q || c.name.toLowerCase().includes(q) || c.bank.toLowerCase().includes(q));
 
-      document.getElementById('walletGrid').innerHTML = sorted.map(c => {
+      document.getElementById('walletGrid').innerHTML = list.map(c => {
         const active = ownedIds.includes(c.id) ? 'active' : '';
         return `
           <div class="w-card ${active}" onclick="toggleCard('${c.id}')">
@@ -730,45 +811,90 @@
     function toggleCard(id) {
       ownedIds = ownedIds.includes(id) ? ownedIds.filter(x => x !== id) : [...ownedIds, id];
       localStorage.setItem('my_cards', JSON.stringify(ownedIds));
+      // 僅更新勾選視覺狀態，不重排順序，也不觸發底部彈窗跳出
       renderWallet();
-      if (currentMerchantId) openMerchantSheet(currentMerchantId, customSpend);
+      if (isSheetOpen && currentMerchantId) {
+        openMerchantSheet(currentMerchantId, customSpend, false);
+      }
     }
 
-    function renderTabs() {
-      const tags = ['全部', ...new Set(db.merchants.map(m => m.tag))];
-      document.getElementById('tagTabs').innerHTML = tags.map(t => `
-        <button class="tab ${t === activeTag ? 'active' : ''}" onclick="setTag('${t}')">${t}</button>
-      `).join('');
-    }
-
-    function setTag(tag) {
-      activeTag = tag;
-      renderTabs();
-      filterMerchants();
-    }
-
-    // 智慧 LOGO 渲染：支援自訂上傳圖片 > 自動抓官方高畫質圖示 > 自動攔截 Google 16x16 藍色地球並切換彩色品牌徽章
-    function getLogoHtml(m) {
+    function getLogoHtml(m, isSmall = false) {
       const shortText = m.name.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g, '').slice(0, 2);
       const src = m.logoUrl ? m.logoUrl : `https://www.google.com/s2/favicons?domain=${m.domain}&sz=64`;
       const checkGlobe = m.logoUrl ? '' : `onload="if(this.naturalWidth<=16){this.style.display='none';}"`;
       return `
-        <div class="m-logo-box">
-          <div class="m-badge-text" style="background:${m.badgeColor || '#292524'}">${shortText}</div>
+        <div class="m-logo-box ${isSmall ? 'sm' : ''}">
+          <div class="m-badge-text" style="background:${m.badgeColor || '#2c2925'}">${shortText}</div>
           <img src="${src}" alt="${m.name}" ${checkGlobe} onerror="this.style.display='none'" />
         </div>
       `;
     }
 
-    function filterMerchants() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = db.merchants.filter(m => {
-        const matchTag = activeTag === '全部' || m.tag === activeTag;
-        const matchText = !q || m.name.toLowerCase().includes(q) || m.tag.includes(q);
-        return matchTag && matchText;
+    // 渲染「個人最常使用（自動統計）」＋「大家都在刷（社群熱門）」
+    function renderQuickStrip() {
+      const personalIds = Object.entries(usageStats)
+        .filter(([, count]) => count > 0)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([id]) => id);
+
+      const items = [];
+      personalIds.forEach(id => {
+        const m = db.merchants.find(x => x.id === id);
+        if (m) items.push({ merchant: m, type: 'personal', label: '常用' });
+      });
+      db.communityHotIds.forEach(id => {
+        if (!personalIds.includes(id)) {
+          const m = db.merchants.find(x => x.id === id);
+          if (m) items.push({ merchant: m, type: 'hot', label: '熱門' });
+        }
       });
 
-      document.getElementById('merchantGrid').innerHTML = filtered.map(m => `
+      document.getElementById('quickStrip').innerHTML = items.map(item => `
+        <button class="q-pill" onclick="openMerchantSheet('${item.merchant.id}')">
+          ${getLogoHtml(item.merchant, true)}
+          <span>${item.merchant.name}</span>
+          <span class="q-tag ${item.type}">${item.label}</span>
+        </button>
+      `).join('');
+    }
+
+    // 第一層：大分類
+    function renderCategories() {
+      document.getElementById('catGrid').innerHTML = db.categories.map(c => `
+        <div class="cat-card ${c.id === activeCat ? 'active' : ''}" onclick="selectCategory('${c.id}')">
+          <span class="cat-icon">${c.icon}</span>
+          <span class="cat-name">${c.name}</span>
+        </div>
+      `).join('');
+    }
+
+    function selectCategory(catId) {
+      activeCat = catId;
+      document.getElementById('searchInput').value = '';
+      renderCategories();
+      renderMerchants();
+    }
+
+    function onSearchInput() {
+      renderMerchants();
+    }
+
+    // 第二層：只展開目前選中分類（或搜尋關鍵字）的店家，避免一次炸出全部
+    function renderMerchants() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const catObj = db.categories.find(c => c.id === activeCat);
+      let list = [];
+
+      if (q) {
+        list = db.merchants.filter(m => m.name.toLowerCase().includes(q) || m.tag.includes(q));
+        document.getElementById('subPanelTitle').innerHTML = `<span>🔍 搜尋「${q}」結果 (${list.length})</span>`;
+      } else {
+        list = db.merchants.filter(m => m.tag === activeCat);
+        document.getElementById('subPanelTitle').innerHTML = `<span>${catObj.icon} ${catObj.name} 店家 (${list.length})</span><span style="font-weight:500;">點選查看回饋</span>`;
+      }
+
+      document.getElementById('merchantGrid').innerHTML = list.map(m => `
         <button class="m-btn" onclick="openMerchantSheet('${m.id}')">
           ${getLogoHtml(m)}
           <span class="m-name">${m.name}</span>
@@ -776,15 +902,23 @@
       `).join('');
     }
 
-    function openMerchantSheet(mId, overrideSpend = null) {
+    function openMerchantSheet(mId, overrideSpend = null, recordUsage = true) {
       currentMerchantId = mId;
+      isSheetOpen = true;
+
+      // 累計個人使用次數並更新上方快捷列
+      if (recordUsage) {
+        usageStats[mId] = (usageStats[mId] || 0) + 1;
+        localStorage.setItem('merchant_usage', JSON.stringify(usageStats));
+        renderQuickStrip();
+      }
+
       const m = db.merchants.find(x => x.id === mId);
-      const spend = overrideSpend || m.defaultSpend || 1000;
+      const spend = overrideSpend !== null ? overrideSpend : (m.defaultSpend || 500);
       customSpend = spend;
 
-      document.getElementById('sheetTitle').innerHTML = `${getLogoHtml(m)} <span>${m.name} 刷卡攻略</span>`;
+      document.getElementById('sheetTitle').innerHTML = `${getLogoHtml(m, true)} <span>${m.name} 刷卡攻略</span>`;
 
-      // 若某張卡沒特別列出該店家，自動給 1% 一般消費基準，避免無結果
       const getRule = (card) => card.rules[mId] || { rate: 1.0, plan: "一般消費 1%", tip: "此店家未列入該卡指定加碼通路，僅享一般消費基本回饋。" };
 
       const ownedCards = db.cards.filter(c => ownedIds.includes(c.id))
@@ -829,11 +963,12 @@
 
           <div class="compare-box">
             <div class="compare-header">
-              <span>📊 消費試算（點選金額）</span>
-              <div class="spend-pills">
-                ${[300, 1000, 3000, 10000].map(amt => `
-                  <button class="s-pill ${spend === amt ? 'active' : ''}" onclick="openMerchantSheet('${mId}', ${amt})">$${amt.toLocaleString()}</button>
+              <span>📊 消費試算</span>
+              <div class="spend-controls">
+                ${[500, 3000, 10000].map(amt => `
+                  <button class="s-pill ${spend === amt ? 'active' : ''}" onclick="openMerchantSheet('${mId}', ${amt}, false)">$${amt.toLocaleString()}</button>
                 `).join('')}
+                <input type="number" class="custom-spend-input" placeholder="自訂金額" value="${![500,3000,10000].includes(spend) ? spend : ''}" onchange="applyCustomSpend('${mId}', this.value)" />
               </div>
             </div>
 
@@ -859,7 +994,7 @@
           const promoDollar = Math.round(spend * pr.rate / 100);
           const promoWidth = Math.min(100, Math.round((pr.rate / maxRate) * 100));
           html += `
-            <div class="bar-row" style="margin-top:8px; padding-top:8px; border-top:1px dashed #d6d3d1;">
+            <div class="bar-row" style="margin-top:9px; padding-top:9px; border-top:1px dashed var(--line);">
               <div class="bar-meta">
                 <span style="color:#b45309">✨ 若換刷 ${bestPromo.name} (${pr.rate}%)</span>
                 <span style="color:#b45309">可賺 $${promoDollar}</span>
@@ -877,8 +1012,8 @@
         const pr = bestPromo.activeRule;
         html += `
           <div class="promo-strip">
-            <div style="font-size:0.86rem; font-weight:900;">💡 升級神卡：${bestPromo.name}（${pr.rate}%）</div>
-            <div style="font-size:0.78rem; margin-top:3px;">${pr.tip}（🏦 ${bestPromo.affiliateBonus}）</div>
+            <div style="font-size:0.86rem; font-weight:800;">💡 升級神卡：${bestPromo.name}（${pr.rate}%）</div>
+            <div style="font-size:0.78rem; margin-top:3px; line-height:1.4;">${pr.tip}（🏦 ${bestPromo.affiliateBonus}）</div>
             <a class="promo-btn" href="${bestPromo.affiliateUrl}" target="_blank" rel="noopener noreferrer">前往銀行官網確認 / 申辦 →</a>
           </div>
         `;
@@ -889,7 +1024,16 @@
       document.getElementById('bottomSheet').classList.add('show');
     }
 
+    function applyCustomSpend(mId, val) {
+      const num = parseInt(val, 10);
+      if (num > 0) {
+        openMerchantSheet(mId, num, false);
+      }
+    }
+
     function closeSheet() {
+      isSheetOpen = false;
+      currentMerchantId = null;
       document.getElementById('backdrop').classList.remove('show');
       document.getElementById('bottomSheet').classList.remove('show');
     }
