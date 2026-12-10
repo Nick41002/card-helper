@@ -37,6 +37,7 @@
     }
     .brand { display: flex; align-items: center; gap: 6px; }
     .brand h1 { font-size: 1.15rem; margin: 0; font-weight: 900; letter-spacing: -0.3px; }
+    .ver-pill { font-size: 0.68rem; background: var(--paper); border: 1px solid var(--ink); padding: 2px 6px; border-radius: 6px; font-weight: 800; }
     .wallet-toggle {
       background: var(--amber-light); color: var(--ink); border: 1.5px solid var(--ink);
       padding: 6px 11px; border-radius: 10px; font-size: 0.78rem; font-weight: 800;
@@ -44,7 +45,7 @@
     }
     .wallet-toggle:active { transform: translate(1px, 1px); box-shadow: none; }
 
-    /* 收折式我的皮夾抽屜 */
+    /* 收折式我的皮夾抽屜（支援連續多選＋快搜卡名） */
     .wallet-drawer {
       display: none; background: var(--paper); border: 1.5px solid var(--ink);
       border-radius: 12px; padding: 12px; margin-bottom: 12px;
@@ -52,30 +53,33 @@
     }
     .wallet-drawer.open { display: block; animation: slideDown 0.18s ease; }
     @keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-    .wallet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .card-filter {
+      width: 100%; padding: 7px 10px; font-size: 0.82rem; border-radius: 8px;
+      border: 1.5px solid var(--ink); background: var(--sub); margin: 8px 0; outline: none;
+    }
+    .wallet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; max-height: 240px; overflow-y: auto; padding-right: 2px; }
     .w-card {
-      border: 1.5px solid var(--ink); border-radius: 10px; padding: 8px;
-      background: var(--sub); cursor: pointer; display: flex; align-items: center; gap: 8px;
-      opacity: 0.55; transition: all 0.15s;
+      border: 1.5px solid var(--ink); border-radius: 10px; padding: 7px;
+      background: var(--sub); cursor: pointer; display: flex; align-items: center; gap: 7px;
+      opacity: 0.55; transition: all 0.12s; user-select: none;
     }
     .w-card.active {
       background: var(--paper); opacity: 1; box-shadow: var(--hard-shadow-sm);
       border-color: var(--ink);
     }
 
-    /* 擬真迷你信用卡縮圖 */
     .mini-card-art {
-      width: 38px; height: 25px; border-radius: 4px; flex-shrink: 0;
+      width: 34px; height: 22px; border-radius: 4px; flex-shrink: 0;
       border: 1px solid rgba(0,0,0,0.25); position: relative; overflow: hidden;
-      display: flex; align-items: flex-end; padding: 2px 4px;
+      display: flex; align-items: flex-end; padding: 2px 3px;
     }
     .mini-card-art img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
     .mini-chip {
-      width: 7px; height: 5px; background: #fbbf24; border-radius: 1px;
-      position: absolute; top: 5px; left: 5px; opacity: 0.9;
+      width: 6px; height: 4px; background: #fbbf24; border-radius: 1px;
+      position: absolute; top: 4px; left: 4px; opacity: 0.9;
     }
-    .mini-bank { font-size: 6px; color: #fff; font-weight: 800; letter-spacing: 0.3px; z-index: 1; }
-    .w-card-name { font-size: 0.78rem; font-weight: 800; line-height: 1.2; }
+    .mini-bank { font-size: 5.5px; color: #fff; font-weight: 800; letter-spacing: 0.2px; z-index: 1; }
+    .w-card-name { font-size: 0.74rem; font-weight: 800; line-height: 1.2; }
 
     /* 搜尋框 */
     .search-wrap { position: relative; margin-bottom: 10px; }
@@ -107,11 +111,15 @@
     }
     .m-btn:active { transform: translate(2px, 2px); box-shadow: none; }
     .m-logo-box {
-      width: 32px; height: 32px; border-radius: 8px; background: #fff;
-      border: 1px solid #e7e5e4; display: flex; align-items: center; justify-content: center;
-      margin-bottom: 5px; overflow: hidden; font-size: 0.78rem; font-weight: 900; color: var(--ink);
+      width: 34px; height: 34px; border-radius: 9px; background: #fff;
+      border: 1.5px solid #e7e5e4; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 5px; overflow: hidden; font-size: 0.85rem; font-weight: 900; position: relative;
     }
-    .m-logo-box img { width: 24px; height: 24px; object-fit: contain; }
+    .m-logo-box img { width: 24px; height: 24px; object-fit: contain; z-index: 2; background: #fff; }
+    .m-badge-text {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem; font-weight: 900; color: #fff; z-index: 1;
+    }
     .m-name { font-size: 0.78rem; font-weight: 800; line-height: 1.2; }
 
     /* 底部秒開結果彈窗 */
@@ -154,8 +162,8 @@
     .big-card-art img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
     .winner-title-wrap { flex: 1; }
     .winner-label { font-size: 0.72rem; font-weight: 800; color: var(--green); }
-    .winner-name { font-size: 1.15rem; font-weight: 900; }
-    .winner-rate { font-size: 1.6rem; font-weight: 900; color: var(--green); }
+    .winner-name { font-size: 1.1rem; font-weight: 900; }
+    .winner-rate { font-size: 1.55rem; font-weight: 900; color: var(--green); }
 
     .plan-tag {
       display: inline-block; background: var(--green); color: #fff;
@@ -213,6 +221,7 @@
   <header>
     <div class="brand">
       <h1>📒 10秒刷卡手帳</h1>
+      <span class="ver-pill">2026.12</span>
     </div>
     <button class="wallet-toggle" onclick="toggleWalletDrawer()">
       <span>👛 我的皮夾 (<span id="ownedCount">0</span>)</span>
@@ -221,13 +230,17 @@
   </header>
 
   <div class="wallet-drawer" id="walletDrawer">
-    <div style="font-size:0.75rem; font-weight:700; color:var(--muted);">勾選你持有的卡片（設定會自動儲存在手機）：</div>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:0.75rem; font-weight:800; color:var(--muted);">連續點選你持有的卡片（自動記憶）：</span>
+      <button onclick="toggleWalletDrawer()" style="border:1px solid var(--ink); background:var(--sub); border-radius:6px; font-size:0.72rem; font-weight:800; padding:2px 8px; cursor:pointer;">完成</button>
+    </div>
+    <input type="text" class="card-filter" id="cardSearchInput" placeholder="搜尋銀行或卡名（如：玉山、富邦、CUBE）..." oninput="renderWallet()" />
     <div class="wallet-grid" id="walletGrid"></div>
   </div>
 
   <div class="search-wrap">
     <span class="search-icon">🔍</span>
-    <input type="text" class="search-input" id="searchInput" placeholder="直接點店家或輸入：PChome、全聯、7-11..." oninput="filterMerchants()" />
+    <input type="text" class="search-input" id="searchInput" placeholder="直接點店家或輸入：PChome、好市多、7-11..." oninput="filterMerchants()" />
   </div>
 
   <div class="tabs" id="tagTabs"></div>
@@ -243,31 +256,36 @@
   </div>
 
   <script>
-    // ================= 信用卡與店家資料庫（未來擴充只要改這裡） =================
+    // 版本號：每次你更新資料庫時只要改這個字串，手機主畫面 APP 就會自動刷新成最新版！
+    const APP_VERSION = "2026.12.v4";
+
+    // ================= 信用卡與店家資料庫（未來維護只要改這裡） =================
+    // 商家說明：若要自訂上傳 LOGO，把圖片傳到 GitHub 並在 logoUrl 填入 "./檔名.png" 即可覆蓋自動抓取！
     const db = {
-      "lastUpdated": "2026-12",
       "merchants": [
-        { "id": "pchome", "name": "PChome 24h", "tag": "網購", "domain": "24h.pchome.com.tw", "defaultSpend": 3000 },
-        { "id": "shopee", "name": "蝦皮購物", "tag": "網購", "domain": "shopee.tw", "defaultSpend": 1500 },
-        { "id": "momo", "name": "momo 購物", "tag": "網購", "domain": "momoshop.com.tw", "defaultSpend": 3000 },
-        { "id": "coupang", "name": "酷澎 Coupang", "tag": "網購", "domain": "tw.coupang.com", "defaultSpend": 1500 },
-        { "id": "711", "name": "7-ELEVEN", "tag": "超商", "domain": "7-11.com.tw", "defaultSpend": 150 },
-        { "id": "family", "name": "全家超商", "tag": "超商", "domain": "family.com.tw", "defaultSpend": 150 },
-        { "id": "pxmart", "name": "全聯福利中心", "tag": "超市", "domain": "pxmart.com.tw", "defaultSpend": 800 },
-        { "id": "linepay", "name": "LINE Pay", "tag": "行動支付", "domain": "pay.line.me", "defaultSpend": 500 },
-        { "id": "ubereats", "name": "Uber Eats", "tag": "外送", "domain": "ubereats.com", "defaultSpend": 400 },
-        { "id": "foodpanda", "name": "foodpanda", "tag": "外送", "domain": "foodpanda.com.tw", "defaultSpend": 400 },
-        { "id": "starbucks", "name": "星巴克", "tag": "餐飲", "domain": "starbucks.com.tw", "defaultSpend": 200 },
-        { "id": "restaurant", "name": "一般餐廳", "tag": "餐飲", "domain": "inline.app", "defaultSpend": 1200 },
-        { "id": "cpc", "name": "中油直營", "tag": "交通", "domain": "cpc.com.tw", "defaultSpend": 1000 },
-        { "id": "thsr", "name": "台灣高鐵", "tag": "交通", "domain": "thsrc.com.tw", "defaultSpend": 1500 },
-        { "id": "uber", "name": "Uber 叫車", "tag": "交通", "domain": "uber.com", "defaultSpend": 350 },
-        { "id": "skm", "name": "新光三越", "tag": "百貨", "domain": "skm.com.tw", "defaultSpend": 5000 },
-        { "id": "feds", "name": "遠百 / SOGO", "tag": "百貨", "domain": "feds.com.tw", "defaultSpend": 5000 },
-        { "id": "uniqlo", "name": "UNIQLO", "tag": "百貨", "domain": "uniqlo.com", "defaultSpend": 2000 },
-        { "id": "agoda", "name": "Agoda 訂房", "tag": "旅遊", "domain": "agoda.com", "defaultSpend": 8000 },
-        { "id": "klook", "name": "Klook 旅遊", "tag": "旅遊", "domain": "klook.com", "defaultSpend": 3000 },
-        { "id": "japan", "name": "日本實體店", "tag": "海外", "domain": "jnto.go.jp", "defaultSpend": 10000 }
+        { "id": "pchome", "name": "PChome 24h", "tag": "網購", "domain": "24h.pchome.com.tw", "logoUrl": "", "badgeColor": "#e11d48", "defaultSpend": 3000 },
+        { "id": "shopee", "name": "蝦皮購物", "tag": "網購", "domain": "shopee.tw", "logoUrl": "", "badgeColor": "#ea580c", "defaultSpend": 1500 },
+        { "id": "momo", "name": "momo 購物", "tag": "網購", "domain": "momoshop.com.tw", "logoUrl": "", "badgeColor": "#db2777", "defaultSpend": 3000 },
+        { "id": "coupang", "name": "酷澎 Coupang", "tag": "網購", "domain": "tw.coupang.com", "logoUrl": "", "badgeColor": "#dc2626", "defaultSpend": 1500 },
+        { "id": "711", "name": "7-ELEVEN", "tag": "超商", "domain": "7-11.com.tw", "logoUrl": "", "badgeColor": "#15803d", "defaultSpend": 150 },
+        { "id": "family", "name": "全家超商", "tag": "超商", "domain": "family.com.tw", "logoUrl": "", "badgeColor": "#0284c7", "defaultSpend": 150 },
+        { "id": "pxmart", "name": "全聯福利中心", "tag": "超市", "domain": "pxmart.com.tw", "logoUrl": "", "badgeColor": "#1d4ed8", "defaultSpend": 800 },
+        { "id": "costco", "name": "好市多 Costco", "tag": "超市", "domain": "costco.com.tw", "logoUrl": "", "badgeColor": "#b91c1c", "defaultSpend": 4000 },
+        { "id": "linepay", "name": "LINE Pay", "tag": "行動支付", "domain": "pay.line.me", "logoUrl": "", "badgeColor": "#16a34a", "defaultSpend": 500 },
+        { "id": "ubereats", "name": "Uber Eats", "tag": "外送", "domain": "ubereats.com", "logoUrl": "", "badgeColor": "#15803d", "defaultSpend": 400 },
+        { "id": "foodpanda", "name": "foodpanda", "tag": "外送", "domain": "foodpanda.com.tw", "logoUrl": "", "badgeColor": "#e11d48", "defaultSpend": 400 },
+        { "id": "starbucks", "name": "星巴克", "tag": "餐飲", "domain": "starbucks.com.tw", "logoUrl": "", "badgeColor": "#065f46", "defaultSpend": 200 },
+        { "id": "restaurant", "name": "一般餐廳", "tag": "餐飲", "domain": "inline.app", "logoUrl": "", "badgeColor": "#d97706", "defaultSpend": 1200 },
+        { "id": "cpc", "name": "中油加油", "tag": "交通", "domain": "cpc.com.tw", "logoUrl": "", "badgeColor": "#0369a1", "defaultSpend": 1000 },
+        { "id": "thsr", "name": "台灣高鐵", "tag": "交通", "domain": "thsrc.com.tw", "logoUrl": "", "badgeColor": "#c2410c", "defaultSpend": 1500 },
+        { "id": "uber", "name": "Uber 叫車", "tag": "交通", "domain": "uber.com", "logoUrl": "", "badgeColor": "#18181b", "defaultSpend": 350 },
+        { "id": "skm", "name": "新光三越", "tag": "百貨", "domain": "skm.com.tw", "logoUrl": "", "badgeColor": "#be123c", "defaultSpend": 5000 },
+        { "id": "feds", "name": "遠百 / SOGO", "tag": "百貨", "domain": "feds.com.tw", "logoUrl": "", "badgeColor": "#1e40af", "defaultSpend": 5000 },
+        { "id": "uniqlo", "name": "UNIQLO", "tag": "百貨", "domain": "uniqlo.com", "logoUrl": "", "badgeColor": "#dc2626", "defaultSpend": 2000 },
+        { "id": "agoda", "name": "Agoda 訂房", "tag": "旅遊", "domain": "agoda.com", "logoUrl": "", "badgeColor": "#2563eb", "defaultSpend": 8000 },
+        { "id": "klook", "name": "Klook 旅遊", "tag": "旅遊", "domain": "klook.com", "logoUrl": "", "badgeColor": "#ea580c", "defaultSpend": 3000 },
+        { "id": "japan", "name": "日本實體店", "tag": "海外", "domain": "jnto.go.jp", "logoUrl": "", "badgeColor": "#dc2626", "defaultSpend": 10000 },
+        { "id": "korea", "name": "韓國實體店", "tag": "海外", "domain": "visitkorea.or.kr", "logoUrl": "", "badgeColor": "#1d4ed8", "defaultSpend": 10000 }
       ],
       "cards": [
         {
@@ -277,20 +295,20 @@
           "cardGradient": "linear-gradient(135deg, #be123c 0%, #881337 100%)",
           "cardImage": "",
           "defaultOwned": true,
-          "affiliateUrl": "https://example.com/taishin-link",
-          "affiliateBonus": "新戶申辦享首刷好禮",
+          "affiliateUrl": "https://www.taishinbank.com.tw/",
+          "affiliateBonus": "台新官網｜切換權益享最高 3.3%~3.8%",
           "rules": {
-            "pchome": { "rate": 3.3, "plan": "切換「數趣刷」", "tip": "PChome 刷卡享 3.3% 回饋，結帳前先開 Richart Life 確認已切換。" },
-            "shopee": { "rate": 3.3, "plan": "切換「數趣刷」", "tip": "蝦皮購物享 3.3% 回饋（排除代收與票券類）。" },
+            "pchome": { "rate": 3.3, "plan": "切換「數趣刷」", "tip": "PChome 刷卡享 3.3% 回饋，結帳前先開 Richart Life 確認權益。" },
+            "shopee": { "rate": 3.3, "plan": "切換「數趣刷」", "tip": "蝦皮購物享 3.3% 回饋（排除代收與票券）。" },
             "momo": { "rate": 3.3, "plan": "切換「數趣刷」", "tip": "momo 購物網享 3.3% 回饋。" },
             "coupang": { "rate": 3.3, "plan": "切換「數趣刷」", "tip": "酷澎台灣站網購享 3.3% 回饋。" },
-            "711": { "rate": 3.8, "plan": "切換「Pay著刷」＋台新Pay", "tip": "7-11 綁定台新 Pay 最高 3.8%；週末直接刷卡切「假日刷」享 2%。" },
-            "family": { "rate": 3.8, "plan": "切換「Pay著刷」＋台新Pay", "tip": "全家綁定台新 Pay 最高 3.8%；週末直接刷卡切「假日刷」享 2%。" },
-            "pxmart": { "rate": 2.0, "plan": "切換「假日刷」（限週末）", "tip": "平日全聯無加碼，週末假日刷享 2%（平日建議刷 CUBE 集精選）。" },
+            "711": { "rate": 3.8, "plan": "切換「Pay著刷」＋台新Pay", "tip": "7-11 綁定台新 Pay 最高 3.8%；週末刷卡切「假日刷」享 2%。" },
+            "family": { "rate": 3.8, "plan": "切換「Pay著刷」＋台新Pay", "tip": "全家綁定台新 Pay 最高 3.8%；週末刷卡切「假日刷」享 2%。" },
+            "pxmart": { "rate": 2.0, "plan": "切換「假日刷」（限週末）", "tip": "週末假日全聯刷卡享 2% 回饋（平日無加碼）。" },
             "linepay": { "rate": 2.3, "plan": "切換「Pay著刷」", "tip": "綁定 LINE Pay 消費享 2.3% 回饋。" },
             "ubereats": { "rate": 3.3, "plan": "切換「好饗刷」", "tip": "Uber Eats 享 3.3% 回饋。" },
             "foodpanda": { "rate": 3.3, "plan": "切換「好饗刷」", "tip": "foodpanda 享 3.3% 回饋。" },
-            "starbucks": { "rate": 3.3, "plan": "切換「好饗刷」", "tip": "星巴克門市單筆結帳享 3.3% 回饋。" },
+            "starbucks": { "rate": 3.3, "plan": "切換「好饗刷」", "tip": "星巴克門市單筆消費享 3.3% 回饋。" },
             "restaurant": { "rate": 3.3, "plan": "切換「好饗刷」", "tip": "全台餐飲店家刷卡享 3.3% 回饋。" },
             "cpc": { "rate": 3.3, "plan": "切換「天天刷 / 好饗刷」", "tip": "中油直營加油站享 3.3% 回饋。" },
             "thsr": { "rate": 3.3, "plan": "切換「天天刷」", "tip": "台灣高鐵購票享 3.3% 回饋。" },
@@ -300,27 +318,28 @@
             "uniqlo": { "rate": 3.3, "plan": "切換「大筆刷」", "tip": "UNIQLO 指定通路享 3.3% 回饋。" },
             "agoda": { "rate": 3.3, "plan": "切換「玩旅刷」", "tip": "Agoda 訂房享 3.3% 回饋。" },
             "klook": { "rate": 3.3, "plan": "切換「玩旅刷」", "tip": "Klook 旅遊票券享 3.3% 回饋。" },
-            "japan": { "rate": 3.3, "plan": "切換「玩旅刷」", "tip": "日本實體刷卡享 3.3% 無上限（扣 1.5% 手續費實賺 1.8%）。" }
+            "japan": { "rate": 3.3, "plan": "切換「玩旅刷」", "tip": "日本實體刷卡享 3.3% 無上限（扣 1.5% 手續費實賺 1.8%）。" },
+            "korea": { "rate": 3.3, "plan": "切換「玩旅刷」", "tip": "韓國實體刷卡享 3.3% 無上限。" }
           }
         },
         {
           "id": "cathay_cube",
-          "name": "國泰 CUBE 卡",
+          "name": "國泰世華 CUBE 卡",
           "bank": "CATHAY",
           "cardGradient": "linear-gradient(135deg, #047857 0%, #064e3b 100%)",
           "cardImage": "",
           "defaultOwned": true,
-          "affiliateUrl": "https://example.com/cathay-link",
-          "affiliateBonus": "新戶首刷滿額贈小樹點",
+          "affiliateUrl": "https://www.cathaybk.com.tw/cathaybk/",
+          "affiliateBonus": "國泰世華官網｜五大權益自由切換 2%~3.3%",
           "rules": {
-            "pchome": { "rate": 3.0, "plan": "切換「玩數位」", "tip": "PChome 24h 享 3% 小樹點（Level 3 最高 3.3%）。" },
+            "pchome": { "rate": 3.0, "plan": "切換「玩數位」", "tip": "PChome 24h 享 3% 小樹點（Level 3 任務最高 3.3%）。" },
             "shopee": { "rate": 3.0, "plan": "切換「玩數位」", "tip": "蝦皮購物享 3%～3.3% 小樹點無上限。" },
             "momo": { "rate": 3.0, "plan": "切換「玩數位」", "tip": "momo 購物網享 3%～3.3% 小樹點無上限。" },
             "coupang": { "rate": 3.0, "plan": "切換「玩數位」", "tip": "酷澎享 3%～3.3% 小樹點無上限。" },
             "711": { "rate": 2.0, "plan": "切換「集精選」", "tip": "7-11 實體刷卡或 Apple Pay 享 2% 無上限（排除菸品與代收）。" },
             "family": { "rate": 2.0, "plan": "切換「集精選」", "tip": "全家實體刷卡或 Apple Pay 享 2% 無上限。" },
             "pxmart": { "rate": 2.0, "plan": "切換「集精選」", "tip": "全聯實體門市刷卡或 PX Pay 綁定享 2% 無上限（平假日皆可）。" },
-            "linepay": { "rate": 0.3, "plan": "⚠️ 避開！僅 0.3%", "tip": "CUBE 綁 LINE Pay 只有 0.3%！請改刷 Apple Pay 或換刷 Richart。" },
+            "linepay": { "rate": 0.3, "plan": "⚠️ 避開！僅 0.3%", "tip": "CUBE 綁 LINE Pay 只有 0.3%！請改刷 Apple Pay 或換卡。" },
             "ubereats": { "rate": 3.0, "plan": "切換「樂饗購」", "tip": "Uber Eats 享 3%～3.3% 小樹點無上限。" },
             "foodpanda": { "rate": 3.0, "plan": "切換「樂饗購」", "tip": "foodpanda 享 3%～3.3% 小樹點無上限。" },
             "starbucks": { "rate": 3.0, "plan": "切換「樂饗購」", "tip": "星巴克門市消費享 3%～3.3% 小樹點。" },
@@ -333,40 +352,162 @@
             "uniqlo": { "rate": 3.0, "plan": "切換「樂饗購」", "tip": "百貨公司內櫃位刷卡享 3%（獨立街邊店不適用）。" },
             "agoda": { "rate": 3.0, "plan": "切換「趣旅行」", "tip": "Agoda 訂房享 3%～3.3% 小樹點。" },
             "klook": { "rate": 3.0, "plan": "切換「趣旅行」", "tip": "Klook 旅遊票券享 3%～3.3% 小樹點。" },
-            "japan": { "rate": 3.0, "plan": "切換「趣旅行」", "tip": "日本實體刷卡享 3%～3.3% 無上限。" }
+            "japan": { "rate": 3.0, "plan": "切換「趣旅行」", "tip": "日本實體刷卡享 3%～3.3% 無上限。" },
+            "korea": { "rate": 3.0, "plan": "切換「趣旅行」", "tip": "韓國實體刷卡享 3%～3.3% 無上限。" }
           }
         },
         {
-          "id": "ctbc_lol",
-          "name": "中信 英雄聯盟卡",
+          "id": "ctbc_uniopen",
+          "name": "中信 uniopen 聯名卡",
           "bank": "CTBC",
-          "cardGradient": "linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)",
+          "cardGradient": "linear-gradient(135deg, #ea580c 0%, #9a3412 100%)",
           "cardImage": "",
-          "defaultOwned": true,
-          "affiliateUrl": "https://example.com/ctbc-link",
-          "affiliateBonus": "舊卡友可評估加辦中信 uniopen 卡",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.ctbcbank.com/",
+          "affiliateBonus": "中國信託官網｜統一集團生態圈與海外高回饋",
           "rules": {
-            "pchome": { "rate": 1.0, "plan": "一般消費 1%", "tip": "一般網購僅 1%，改刷 Richart 或 CUBE 可多拿 2.3% 回饋！" },
-            "shopee": { "rate": 1.0, "plan": "一般消費 1%", "tip": "僅 1% 回饋，請改刷 Richart 數趣刷 3.3%。" },
-            "momo": { "rate": 1.0, "plan": "一般消費 1%", "tip": "僅 1% 回饋，請改刷 Richart 數趣刷 3.3%。" },
-            "coupang": { "rate": 1.0, "plan": "一般消費 1%", "tip": "僅 1% 回饋，請改刷 Richart 數趣刷 3.3%。" },
-            "711": { "rate": 1.0, "plan": "一般消費 1%", "tip": "超商僅 1%，改刷 CUBE 集精選或 Richart 台新Pay 差很多。" },
-            "family": { "rate": 1.0, "plan": "一般消費 1%", "tip": "超商僅 1%，建議改刷 CUBE 或 Richart。" },
-            "pxmart": { "rate": 1.0, "plan": "一般消費 1%", "tip": "全聯僅 1%，改刷 CUBE 集精選有 2%。" },
-            "linepay": { "rate": 1.0, "plan": "一般消費 1%", "tip": "僅 1% 回饋，改刷 Richart Pay著刷有 2.3%。" },
-            "ubereats": { "rate": 1.0, "plan": "一般消費 1%", "tip": "目前已無外送加碼，僅 1% 回饋。" },
-            "foodpanda": { "rate": 1.0, "plan": "一般消費 1%", "tip": "目前已無外送加碼，僅 1% 回饋。" },
-            "starbucks": { "rate": 1.0, "plan": "一般消費 1%", "tip": "僅 1% 回饋，請改刷 Richart 好饗刷 3.3%。" },
-            "restaurant": { "rate": 1.0, "plan": "一般消費 1%", "tip": "僅 1% 回饋，請改刷 Richart 好饗刷 3.3%。" },
-            "cpc": { "rate": 1.0, "plan": "一般消費 1%", "tip": "僅 1% 回饋。" },
-            "thsr": { "rate": 1.0, "plan": "一般消費 1%", "tip": "僅 1% 回饋。" },
-            "uber": { "rate": 1.0, "plan": "一般消費 1%", "tip": "僅 1% 回饋。" },
-            "skm": { "rate": 1.0, "plan": "一般消費 1%", "tip": "僅 1% 回饋。" },
-            "feds": { "rate": 1.0, "plan": "一般消費 1%", "tip": "僅 1% 回饋。" },
-            "uniqlo": { "rate": 1.0, "plan": "一般消費 1%", "tip": "僅 1% 回饋。" },
-            "agoda": { "rate": 1.0, "plan": "一般消費 1%", "tip": "僅 1% 回饋。" },
-            "klook": { "rate": 1.0, "plan": "一般消費 1%", "tip": "僅 1% 回饋。" },
-            "japan": { "rate": 2.5, "plan": "海外實體 2.5%", "tip": "海外實體 2.5%，但 Richart 玩旅刷有 3.3% 更划算。" }
+            "711": { "rate": 7.0, "plan": "統一集團踩點加碼", "tip": "7-ELEVEN 消費享基礎＋統一集團指定品牌踩點疊加最高 7% OPENPOINT 回饋。" },
+            "starbucks": { "rate": 7.0, "plan": "統一集團踩點加碼", "tip": "星巴克屬統一集團核心通路，達成指定任務最高享 7% 回饋。" },
+            "linepay": { "rate": 1.0, "plan": "國內一般消費 1%", "tip": "一般消費 1% OPENPOINT，主力集中在統一集團通路與海外。" },
+            "japan": { "rate": 3.0, "plan": "海外實體消費 3%", "tip": "海外實體刷卡享 3% 回饋無上限（日韓泰指定加碼更優）。" },
+            "korea": { "rate": 3.0, "plan": "海外實體消費 3%", "tip": "韓國實體刷卡享 3% 回饋無上限。" }
+          }
+        },
+        {
+          "id": "ctbc_linepay",
+          "name": "中信 LINE Pay 卡",
+          "bank": "CTBC",
+          "cardGradient": "linear-gradient(135deg, #16a34a 0%, #14532d 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.ctbcbank.com/",
+          "affiliateBonus": "中國信託官網｜LINE Points 指定通路回饋",
+          "rules": {
+            "linepay": { "rate": 1.0, "plan": "一般消費 1% LP", "tip": "國內一般消費 1% LINE Points 無上限，指定飯店/旅遊/特約店最高享 5%~15%。" },
+            "agoda": { "rate": 5.0, "plan": "專屬訂房網頁加碼", "tip": "透過中信 LINE Pay 卡專屬訂房連結預訂享加碼回饋。" },
+            "japan": { "rate": 2.8, "plan": "海外消費 2.8% LP", "tip": "海外消費享 2.8% LINE Points 回饋無上限。" },
+            "korea": { "rate": 2.8, "plan": "海外消費 2.8% LP", "tip": "韓國消費享 2.8% LINE Points 回饋無上限。" }
+          }
+        },
+        {
+          "id": "ctbc_cpc",
+          "name": "中信 中油聯名卡",
+          "bank": "CTBC",
+          "cardGradient": "linear-gradient(135deg, #0284c7 0%, #1e3a8a 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.ctbcbank.com/",
+          "affiliateBonus": "中國信託官網｜中油加油最高 6.8% 回饋",
+          "rules": {
+            "cpc": { "rate": 6.8, "plan": "中油 Pay 線上儲值＋加油", "tip": "透過中油 Pay 綁定御璽卡先儲值再加油，搭配 VIP 點數合計最高享 6.8% 回饋。" }
+          }
+        },
+        {
+          "id": "fubon_costco",
+          "name": "富邦 Costco 聯名卡",
+          "bank": "FUBON",
+          "cardGradient": "linear-gradient(135deg, #1e3a8a 0%, #172554 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.fubon.com/banking/",
+          "affiliateBonus": "台北富邦官網｜好市多賣場與加油必備",
+          "rules": {
+            "costco": { "rate": 2.0, "plan": "好市多賣場 2% / 線上 3%", "tip": "好市多實體賣場刷卡享 2% 好多金無上限；好市多線上購物享 3% 無上限；好市多自助加油享 3%。" },
+            "cpc": { "rate": 1.0, "plan": "一般消費 1%", "tip": "一般加油僅 1%，好市多加油站才享 3%（每月上限 200 元）。" }
+          }
+        },
+        {
+          "id": "fubon_j",
+          "name": "富邦 J 卡",
+          "bank": "FUBON",
+          "cardGradient": "linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.fubon.com/banking/",
+          "affiliateBonus": "台北富邦官網｜日韓泰旅遊最高 3%~6%",
+          "rules": {
+            "japan": { "rate": 3.0, "plan": "日韓泰旅遊 3%＋登錄加碼", "tip": "日本實體消費享 3% 無上限，搭配當季登錄活動與指定交通卡/藥妝最高可達 6%。" },
+            "korea": { "rate": 3.0, "plan": "日韓泰旅遊 3%＋登錄加碼", "tip": "韓國實體消費享 3% 無上限，搭配當地指定通路登錄再加碼。" },
+            "linepay": { "rate": 1.0, "plan": "國內一般消費 1%", "tip": "國內一般消費 1% 無上限。" }
+          }
+        },
+        {
+          "id": "fubon_momo",
+          "name": "富邦 momo 聯名卡",
+          "bank": "FUBON",
+          "cardGradient": "linear-gradient(135deg, #db2777 0%, #831843 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.fubon.com/banking/",
+          "affiliateBonus": "台北富邦官網｜momo 網購最高 3%~7%",
+          "rules": {
+            "momo": { "rate": 3.0, "plan": "momo 站內 3% 無上限", "tip": "momo 購物網全站享 3% mo幣無上限，千大精選品牌再加碼至 5%～7%。" }
+          }
+        },
+        {
+          "id": "esun_unicard",
+          "name": "玉山 Unicard",
+          "bank": "E.SUN",
+          "cardGradient": "linear-gradient(135deg, #0d9488 0%, #115e59 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.esunbank.com/",
+          "affiliateBonus": "玉山銀行官網｜百大特店最高 3.5%~4.5%",
+          "rules": {
+            "pchome": { "rate": 3.5, "plan": "任意選 3.5% / UP選 4.5%", "tip": "列入百大指定特店！切換任意選享 3.5%，達成 UP 選任務最高享 4.5% 玉山 e point。" },
+            "shopee": { "rate": 3.5, "plan": "任意選 3.5% / UP選 4.5%", "tip": "百大特店網購享 3.5%～4.5% 回饋。" },
+            "momo": { "rate": 3.5, "plan": "任意選 3.5% / UP選 4.5%", "tip": "百大特店網購享 3.5%～4.5% 回饋。" },
+            "coupang": { "rate": 3.5, "plan": "任意選 3.5% / UP選 4.5%", "tip": "百大特店網購享 3.5%～4.5% 回饋。" },
+            "linepay": { "rate": 3.5, "plan": "任意選 3.5% / UP選 4.5%", "tip": "LINE Pay 列入百大指定特店，最高享 3.5%～4.5% 回饋。" },
+            "ubereats": { "rate": 3.5, "plan": "任意選 3.5% / UP選 4.5%", "tip": "外送平台享 3.5%～4.5% 回饋。" },
+            "foodpanda": { "rate": 3.5, "plan": "任意選 3.5% / UP選 4.5%", "tip": "外送平台享 3.5%～4.5% 回饋。" },
+            "cpc": { "rate": 3.5, "plan": "任意選 3.5% / UP選 4.5%", "tip": "中油直營加油列入百大特店享 3.5%～4.5%。" },
+            "japan": { "rate": 3.5, "plan": "任意選 3.5% / UP選 4.5%", "tip": "日本實體消費享 3.5%～4.5% 回饋。" },
+            "korea": { "rate": 3.5, "plan": "任意選 3.5% / UP選 4.5%", "tip": "韓國實體消費享 3.5%～4.5% 回饋。" }
+          }
+        },
+        {
+          "id": "esun_kumamon",
+          "name": "玉山 熊本熊卡",
+          "bank": "E.SUN",
+          "cardGradient": "linear-gradient(135deg, #18181b 0%, #b91c1c 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.esunbank.com/",
+          "affiliateBonus": "玉山銀行官網｜日本指定通路最高 8.5%",
+          "rules": {
+            "japan": { "rate": 8.5, "plan": "日本指定通路＋免 1.5% 手續費", "tip": "日本一般消費 2.5%（雙幣卡免 1.5% 手續費），日本指定商店（唐吉訶德、藥妝、BIC CAMERA、Suica 儲值等）登錄加碼最高 8.5%！" }
+          }
+        },
+        {
+          "id": "esun_ubear",
+          "name": "玉山 U Bear 信用卡",
+          "bank": "E.SUN",
+          "cardGradient": "linear-gradient(135deg, #ca8a04 0%, #854d0e 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.esunbank.com/",
+          "affiliateBonus": "玉山銀行官網｜網購 3%＋影音娛樂 10%",
+          "rules": {
+            "pchome": { "rate": 3.0, "plan": "網購消費 3% 現金回饋", "tip": "直接折抵當期帳單 3%（基本 1%＋網購加碼 2%，每月上限 150~200 元）。" },
+            "shopee": { "rate": 3.0, "plan": "網購消費 3% 現金回饋", "tip": "蝦皮網購享 3% 直接折抵帳單。" },
+            "momo": { "rate": 3.0, "plan": "網購消費 3% 現金回饋", "tip": "momo 網購享 3% 直接折抵帳單。" },
+            "linepay": { "rate": 3.0, "plan": "行動支付享 3%", "tip": "綁定 LINE Pay 消費同享網購 3% 回饋（注意每月加碼上限）。" }
+          }
+        },
+        {
+          "id": "dbs_eco",
+          "name": "星展 eco 永續卡",
+          "bank": "DBS",
+          "cardGradient": "linear-gradient(135deg, #15803d 0%, #14532d 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.dbs.com.tw/",
+          "affiliateBonus": "星展銀行官網｜海外指定地區最高 5%",
+          "rules": {
+            "japan": { "rate": 5.0, "plan": "日韓泰歐美實體 5%", "tip": "日本實體刷卡享 1.2% 無上限＋3.8% 加碼（合計 5%，留意每期加碼上限）。" },
+            "korea": { "rate": 5.0, "plan": "日韓泰歐美實體 5%", "tip": "韓國實體刷卡享最高 5% 回饋。" },
+            "linepay": { "rate": 1.2, "plan": "國內一般消費 1.2%", "tip": "國內一般消費 1.2% 現金積點無上限。" }
           }
         },
         {
@@ -376,35 +517,161 @@
           "cardGradient": "linear-gradient(135deg, #d97706 0%, #92400e 100%)",
           "cardImage": "",
           "defaultOwned": false,
-          "affiliateUrl": "https://example.com/sinopac-daway",
-          "affiliateBonus": "LINE Pay 掃碼神卡，新戶享加碼回饋",
+          "affiliateUrl": "https://bank.sinopac.com/",
+          "affiliateBonus": "永豐銀行官網｜LINE Pay 掃碼神卡",
           "rules": {
-            "pchome": { "rate": 4.5, "plan": "結帳改選 LINE Pay", "tip": "PChome 支援 LINE Pay 付款，綁 DAWAY 卡免切權益享加碼！" },
-            "shopee": { "rate": 2.0, "plan": "國內一般消費 2%", "tip": "蝦皮無法用 LINE Pay，一般刷卡為 2% 無上限。" },
-            "momo": { "rate": 4.5, "plan": "結帳改選 LINE Pay", "tip": "momo 結帳改用 LINE Pay 付款，免切權益直接享加碼！" },
-            "coupang": { "rate": 4.5, "plan": "結帳改選 LINE Pay", "tip": "酷澎支援 LINE Pay 結帳，綁 DAWAY 卡享加碼回饋。" },
+            "pchome": { "rate": 4.5, "plan": "結帳改選 LINE Pay", "tip": "PChome 支援 LINE Pay，綁 DAWAY 卡免切權益享加碼！" },
+            "momo": { "rate": 4.5, "plan": "結帳改選 LINE Pay", "tip": "momo 結帳用 LINE Pay 付款享加碼回饋。" },
+            "coupang": { "rate": 4.5, "plan": "結帳改選 LINE Pay", "tip": "酷澎支援 LINE Pay 付款享加碼回饋。" },
             "711": { "rate": 4.5, "plan": "開啟 LINE Pay 掃碼", "tip": "7-11 用 LINE Pay 付款享加碼回饋（留意每月加碼上限）。" },
             "family": { "rate": 4.5, "plan": "開啟 LINE Pay 掃碼", "tip": "全家便利商店用 LINE Pay 付款享加碼回饋。" },
-            "pxmart": { "rate": 2.0, "plan": "一般消費 2%", "tip": "全聯不支援 LINE Pay，刷實體卡或 PX Pay 為 2%。" },
-            "linepay": { "rate": 4.5, "plan": "無腦綁定 LINE Pay", "tip": "全台支援 LINE Pay 店家免切權益直接刷，享最高 4.5%～6% 回饋。" },
+            "linepay": { "rate": 4.5, "plan": "無腦綁定 LINE Pay", "tip": "全台支援 LINE Pay 店家免切權益直接刷，新戶綁定最高享 4.5%～6%。" },
             "ubereats": { "rate": 4.5, "plan": "付款選 LINE Pay", "tip": "Uber Eats 綁定 LINE Pay 扣款享加碼回饋。" },
             "foodpanda": { "rate": 4.5, "plan": "付款選 LINE Pay", "tip": "foodpanda 綁定 LINE Pay 扣款享加碼回饋。" },
-            "starbucks": { "rate": 4.5, "plan": "門市掃 LINE Pay", "tip": "星巴克門市出示 LINE Pay 付款碼享加碼回饋。" },
-            "restaurant": { "rate": 4.5, "plan": "支援 LINE Pay 餐廳", "tip": "只要餐廳能掃 LINE Pay 就能拿加碼，免切換任何方案。" },
-            "cpc": { "rate": 4.5, "plan": "人工加油掃 LINE Pay", "tip": "中油直營人工加油支援 LINE Pay 付款享加碼。" },
-            "thsr": { "rate": 4.5, "plan": "高鐵 App 選 LINE Pay", "tip": "高鐵 T-EX 行動購票結帳選 LINE Pay 享加碼回饋。" },
-            "uber": { "rate": 4.5, "plan": "Uber 綁定 LINE Pay", "tip": "Uber 付款方式選 LINE Pay 享加碼回饋。" },
-            "skm": { "rate": 2.0, "plan": "國內一般消費 2%", "tip": "百貨刷卡 2% 無上限。" },
-            "feds": { "rate": 2.0, "plan": "國內一般消費 2%", "tip": "百貨刷卡 2% 無上限。" },
-            "uniqlo": { "rate": 4.5, "plan": "櫃檯掃 LINE Pay", "tip": "UNIQLO 結帳支援 LINE Pay 付款享加碼。" },
-            "agoda": { "rate": 3.0, "plan": "海外網購 3%", "tip": "Agoda 海外請款享 3% 無上限。" },
+            "starbucks": { "rate": 4.5, "plan": "門市掃 LINE Pay", "tip": "星巴克門市出示 LINE Pay 付款碼享加碼。" },
+            "restaurant": { "rate": 4.5, "plan": "支援 LINE Pay 餐廳", "tip": "支援 LINE Pay 餐廳掃碼享加碼。" },
             "klook": { "rate": 4.5, "plan": "結帳選 LINE Pay", "tip": "Klook 結帳用 LINE Pay 付款享加碼回饋。" },
-            "japan": { "rate": 3.0, "plan": "海外實體 3%", "tip": "日本實體刷卡享 3% 無上限，免切換權益。" }
+            "japan": { "rate": 3.0, "plan": "海外實體 3%", "tip": "海外實體消費享 3% 回饋無上限。" }
+          }
+        },
+        {
+          "id": "sinopac_dawho",
+          "name": "永豐 大戶 DAWHO 卡",
+          "bank": "SINOPAC",
+          "cardGradient": "linear-gradient(135deg, #27272a 0%, #52525b 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://bank.sinopac.com/",
+          "affiliateBonus": "永豐銀行官網｜大戶等級指定通路最高 7%",
+          "rules": {
+            "ubereats": { "rate": 7.0, "plan": "大戶等級指定通路 7%", "tip": "大戶等級達標（資產滿 10 萬）享外送、影音、旅遊指定通路最高 7% 現金回饋。" },
+            "foodpanda": { "rate": 7.0, "plan": "大戶等級指定通路 7%", "tip": "大戶等級達標享 foodpanda 最高 7% 現金回饋。" },
+            "agoda": { "rate": 7.0, "plan": "大戶等級指定旅遊 7%", "tip": "大戶等級達標享海外/旅遊指定通路最高 7% 回饋。" },
+            "klook": { "rate": 7.0, "plan": "大戶等級指定旅遊 7%", "tip": "大戶等級達標享 Klook 最高 7% 回饋。" }
+          }
+        },
+        {
+          "id": "ubot_jihe",
+          "name": "聯邦 吉鶴卡 / 賴點卡",
+          "bank": "UBOT",
+          "cardGradient": "linear-gradient(135deg, #0369a1 0%, #0c4a6e 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://card.ubot.com.tw/",
+          "affiliateBonus": "聯邦銀行官網｜日本 QUICPay 最高 4%~10%",
+          "rules": {
+            "japan": { "rate": 4.0, "plan": "日本消費 2.5%＋QUICPay 加碼", "tip": "吉鶴卡日幣消費 2.5% 無上限，綁定 Apple Pay 使用 QUICPay 感應再加碼 1.5%（合計 4%，新戶或指定日系名店更高）。" },
+            "uniqlo": { "rate": 4.0, "plan": "國內指定日系名店加碼", "tip": "吉鶴卡於國內指定日系品牌（UNIQLO、GU、無印良品、大創等）享加碼回饋。" },
+            "linepay": { "rate": 1.3, "plan": "賴點卡國內一般消費", "tip": "聯邦賴點卡綁定聯邦帳戶自扣享國內一般消費 1.3% LINE Points 無上限。" }
+          }
+        },
+        {
+          "id": "first_ileo",
+          "name": "第一銀行 iLEO 信用卡",
+          "bank": "FIRST",
+          "cardGradient": "linear-gradient(135deg, #e11d48 0%, #be185d 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.firstbank.com.tw/",
+          "affiliateBonus": "第一銀行官網｜指定網購與行動支付 2%~4%",
+          "rules": {
+            "pchome": { "rate": 2.0, "plan": "指定網購 2% 現金回饋", "tip": "指定數位網購通路享 2% 回饋，綁定帳戶自扣與行動支付再加碼。" },
+            "shopee": { "rate": 2.0, "plan": "指定網購 2% 現金回饋", "tip": "蝦皮購物享 2% 現金回饋。" },
+            "momo": { "rate": 2.0, "plan": "指定網購 2% 現金回饋", "tip": "momo 購物網享 2% 現金回饋。" },
+            "linepay": { "rate": 3.0, "plan": "指定行動支付加碼", "tip": "單筆滿額綁定 LINE Pay / 街口支付享最高 3%～4% 回饋（需登錄）。" }
+          }
+        },
+        {
+          "id": "mega_esec",
+          "name": "兆豐 e秒刷 / 利多御璽卡",
+          "bank": "MEGA",
+          "cardGradient": "linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.megabank.com.tw/",
+          "affiliateBonus": "兆豐銀行官網｜不限通路網購最高 3%",
+          "rules": {
+            "pchome": { "rate": 3.0, "plan": "e秒刷不限網購 3%", "tip": "e秒刷鈦金卡不限國內外網購享 2.5%，申辦電子帳單＋帳戶自扣再加 0.5%（合計 3%）。" },
+            "shopee": { "rate": 3.0, "plan": "e秒刷不限網購 3%", "tip": "蝦皮刷卡享網購 3% 回饋。" },
+            "momo": { "rate": 3.0, "plan": "e秒刷不限網購 3%", "tip": "momo 刷卡享網購 3% 回饋。" },
+            "coupang": { "rate": 3.0, "plan": "e秒刷不限網購 3%", "tip": "酷澎刷卡享網購 3% 回饋。" },
+            "linepay": { "rate": 2.1, "plan": "利多御璽卡行動支付", "tip": "利多御璽卡綁定指定行動支付消費滿額登錄享最高 2.1%～3.1%。" }
+          }
+        },
+        {
+          "id": "hncb_sny",
+          "name": "華南 SnY 信用卡",
+          "bank": "HNCB",
+          "cardGradient": "linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.hncb.com.tw/",
+          "affiliateBonus": "華南銀行官網｜網購與指定行動支付加碼",
+          "rules": {
+            "pchome": { "rate": 5.0, "plan": "指定網購高回饋（需達門檻）", "tip": "綁定 SnY 數位帳戶自扣＋電子帳單，當期帳單達指定消費門檻，網購最高享 5% 回饋。" },
+            "shopee": { "rate": 5.0, "plan": "指定網購高回饋（需達門檻）", "tip": "達成當期消費門檻後，蝦皮網購最高享 5% 回饋。" },
+            "momo": { "rate": 5.0, "plan": "指定網購高回饋（需達門檻）", "tip": "達成當期消費門檻後，momo 網購最高享 5% 回饋。" }
+          }
+        },
+        {
+          "id": "hsbc_live",
+          "name": "滙豐 匯鑽卡 / 現金回饋卡",
+          "bank": "HSBC",
+          "cardGradient": "linear-gradient(135deg, #dc2626 0%, #18181b 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.hsbc.com.tw/",
+          "affiliateBonus": "滙豐銀行官網｜指定行動支付網購最高 3%~6%",
+          "rules": {
+            "linepay": { "rate": 3.0, "plan": "匯鑽卡指定行動支付 3%", "tip": "匯鑽卡綁定 LINE Pay、街口支付享 3% 回饋（累積滿 5,000 點且帳戶滿額可翻倍兌換成 6%）。" },
+            "ubereats": { "rate": 3.0, "plan": "匯鑽卡指定外送 3%", "tip": "Uber Eats 享 3% 回饋（達標翻倍最高 6%）。" },
+            "momo": { "rate": 3.0, "plan": "匯鑽卡指定網購 3%", "tip": "momo 購物網享 3% 回饋（達標翻倍最高 6%）。" },
+            "japan": { "rate": 2.22, "plan": "現金回饋御璽卡海外 2.22%", "tip": "現金回饋御璽卡海外消費享 2.22% 無上限，無腦免登錄。" }
+          }
+        },
+        {
+          "id": "feib_happy",
+          "name": "遠東 樂家+卡 / 快樂卡",
+          "bank": "FEIB",
+          "cardGradient": "linear-gradient(135deg, #be185d 0%, #831843 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.feib.com.tw/",
+          "affiliateBonus": "遠東商銀官網｜遠百 SOGO 與家庭生活加碼",
+          "rules": {
+            "feds": { "rate": 3.0, "plan": "遠百 / SOGO 百貨加碼", "tip": "遠東快樂信用卡於遠東百貨、SOGO 享館內優惠＋HAPPY GO 點數加倍與停車優惠。" },
+            "pxmart": { "rate": 4.0, "plan": "樂家+卡指定超市量販", "tip": "樂家+卡綁定遠銀帳戶自扣，於指定超市量販、寵物、母嬰通路最高享 4% 回饋。" }
+          }
+        },
+        {
+          "id": "tcb_kanahei",
+          "name": "合庫 卡娜赫拉聯名卡",
+          "bank": "TCB",
+          "cardGradient": "linear-gradient(135deg, #ec4899 0%, #db2777 100%)",
+          "cardImage": "",
+          "defaultOwned": false,
+          "affiliateUrl": "https://www.tcb-bank.com.tw/",
+          "affiliateBonus": "合作金庫官網｜行動支付與網購加碼",
+          "rules": {
+            "linepay": { "rate": 3.0, "plan": "指定行動支付加碼", "tip": "當期帳單達指定一般消費門檻，綁定 LINE Pay 享加碼回饋（最高 3%~11% 依當期活動上限）。" },
+            "pchome": { "rate": 3.0, "plan": "指定網購加碼", "tip": "達成當期消費門檻後，指定網購通路享加碼回饋。" }
           }
         }
       ]
     };
     // =========================================================================
+
+    // 自動檢查版本並強制刷新快取
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
+    }
+    const savedVer = localStorage.getItem('app_ver');
+    if (savedVer && savedVer !== APP_VERSION) {
+      localStorage.setItem('app_ver', APP_VERSION);
+      window.location.reload();
+    } else {
+      localStorage.setItem('app_ver', APP_VERSION);
+    }
 
     let ownedIds = JSON.parse(localStorage.getItem('my_cards') || 'null');
     let activeTag = '全部';
@@ -441,7 +708,15 @@
 
     function renderWallet() {
       document.getElementById('ownedCount').textContent = ownedIds.length;
-      document.getElementById('walletGrid').innerHTML = db.cards.map(c => {
+      const q = (document.getElementById('cardSearchInput')?.value || '').trim().toLowerCase();
+      // 已勾選的卡片自動排在最前面，方便查看
+      const sorted = [...db.cards].sort((a, b) => {
+        const aOwn = ownedIds.includes(a.id) ? 1 : 0;
+        const bOwn = ownedIds.includes(b.id) ? 1 : 0;
+        return bOwn - aOwn;
+      }).filter(c => !q || c.name.toLowerCase().includes(q) || c.bank.toLowerCase().includes(q));
+
+      document.getElementById('walletGrid').innerHTML = sorted.map(c => {
         const active = ownedIds.includes(c.id) ? 'active' : '';
         return `
           <div class="w-card ${active}" onclick="toggleCard('${c.id}')">
@@ -472,10 +747,17 @@
       filterMerchants();
     }
 
+    // 智慧 LOGO 渲染：支援自訂上傳圖片 > 自動抓官方高畫質圖示 > 自動攔截 Google 16x16 藍色地球並切換彩色品牌徽章
     function getLogoHtml(m) {
-      const fallback = m.name.slice(0, 2);
-      const url = `https://www.google.com/s2/favicons?domain=${m.domain}&sz=64`;
-      return `<div class="m-logo-box"><img src="${url}" alt="${m.name}" onerror="this.parentElement.textContent='${fallback}'" /></div>`;
+      const shortText = m.name.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g, '').slice(0, 2);
+      const src = m.logoUrl ? m.logoUrl : `https://www.google.com/s2/favicons?domain=${m.domain}&sz=64`;
+      const checkGlobe = m.logoUrl ? '' : `onload="if(this.naturalWidth<=16){this.style.display='none';}"`;
+      return `
+        <div class="m-logo-box">
+          <div class="m-badge-text" style="background:${m.badgeColor || '#292524'}">${shortText}</div>
+          <img src="${src}" alt="${m.name}" ${checkGlobe} onerror="this.style.display='none'" />
+        </div>
+      `;
     }
 
     function filterMerchants() {
@@ -502,11 +784,16 @@
 
       document.getElementById('sheetTitle').innerHTML = `${getLogoHtml(m)} <span>${m.name} 刷卡攻略</span>`;
 
-      const ownedCards = db.cards.filter(c => ownedIds.includes(c.id) && c.rules[mId]);
-      const unownedCards = db.cards.filter(c => !ownedIds.includes(c.id) && c.rules[mId]);
+      // 若某張卡沒特別列出該店家，自動給 1% 一般消費基準，避免無結果
+      const getRule = (card) => card.rules[mId] || { rate: 1.0, plan: "一般消費 1%", tip: "此店家未列入該卡指定加碼通路，僅享一般消費基本回饋。" };
 
-      ownedCards.sort((a, b) => b.rules[mId].rate - a.rules[mId].rate);
-      unownedCards.sort((a, b) => b.rules[mId].rate - a.rules[mId].rate);
+      const ownedCards = db.cards.filter(c => ownedIds.includes(c.id))
+        .map(c => ({ ...c, activeRule: getRule(c) }))
+        .sort((a, b) => b.activeRule.rate - a.activeRule.rate);
+
+      const unownedCards = db.cards.filter(c => !ownedIds.includes(c.id) && c.rules[mId])
+        .map(c => ({ ...c, activeRule: c.rules[mId] }))
+        .sort((a, b) => b.activeRule.rate - a.activeRule.rate);
 
       const bestOwned = ownedCards[0];
       const secondOwned = ownedCards[1];
@@ -515,14 +802,14 @@
       let html = '';
 
       if (bestOwned) {
-        const r = bestOwned.rules[mId];
+        const r = bestOwned.activeRule;
         const winDollar = Math.round(spend * r.rate / 100);
-        const loseRate = secondOwned ? secondOwned.rules[mId].rate : 1.0;
+        const loseRate = secondOwned ? secondOwned.activeRule.rate : 1.0;
         const loseName = secondOwned ? secondOwned.name : '一般 1% 卡片';
         const loseDollar = Math.round(spend * loseRate / 100);
         const diffDollar = Math.max(0, winDollar - loseDollar);
 
-        const maxRate = Math.max(r.rate, bestPromo ? bestPromo.rules[mId].rate : 0, 5);
+        const maxRate = Math.max(r.rate, bestPromo ? bestPromo.activeRule.rate : 0, 5);
         const winWidth = Math.min(100, Math.round((r.rate / maxRate) * 100));
         const loseWidth = Math.min(100, Math.round((loseRate / maxRate) * 100));
 
@@ -567,8 +854,8 @@
             </div>
         `;
 
-        if (bestPromo && bestPromo.rules[mId].rate > r.rate) {
-          const pr = bestPromo.rules[mId];
+        if (bestPromo && bestPromo.activeRule.rate > r.rate) {
+          const pr = bestPromo.activeRule;
           const promoDollar = Math.round(spend * pr.rate / 100);
           const promoWidth = Math.min(100, Math.round((pr.rate / maxRate) * 100));
           html += `
@@ -586,13 +873,13 @@
         html += `<div class="compare-box"><p class="tip-p">請先點右上角「👛 我的皮夾」勾選你持有的卡片！</p></div>`;
       }
 
-      if (bestPromo && (!bestOwned || bestPromo.rules[mId].rate > bestOwned.rules[mId].rate)) {
-        const pr = bestPromo.rules[mId];
+      if (bestPromo && (!bestOwned || bestPromo.activeRule.rate > bestOwned.activeRule.rate)) {
+        const pr = bestPromo.activeRule;
         html += `
           <div class="promo-strip">
             <div style="font-size:0.86rem; font-weight:900;">💡 升級神卡：${bestPromo.name}（${pr.rate}%）</div>
-            <div style="font-size:0.78rem; margin-top:3px;">${pr.tip}（🎁 ${bestPromo.affiliateBonus}）</div>
-            <a class="promo-btn" href="${bestPromo.affiliateUrl}" target="_blank">前往官方申辦優惠 →</a>
+            <div style="font-size:0.78rem; margin-top:3px;">${pr.tip}（🏦 ${bestPromo.affiliateBonus}）</div>
+            <a class="promo-btn" href="${bestPromo.affiliateUrl}" target="_blank" rel="noopener noreferrer">前往銀行官網確認 / 申辦 →</a>
           </div>
         `;
       }
