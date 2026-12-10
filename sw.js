@@ -1,4 +1,4 @@
-const CACHE_NAME = 'card-helper-v8.0';
+const CACHE_NAME = 'card-helper-v9.0';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
