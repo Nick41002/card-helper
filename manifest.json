@@ -1,0 +1,15 @@
+{
+  "name": "10秒刷卡神算｜權益切換助手",
+  "short_name": "刷卡神算",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/633/633611.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

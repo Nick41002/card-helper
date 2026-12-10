@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>10秒刷卡神算</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #334155;
+      --primary: #38bdf8;
+      --accent: #10b981;
+      --warn: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; padding: 16px 16px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text);
+      max-width: 480px; margin-inline: auto;
+    }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    h1 { font-size: 1.2rem; margin: 0; letter-spacing: 0.5px; }
+    .badge { font-size: 0.72rem; background: #1e293b; color: var(--primary); padding: 4px 8px; border-radius: 99px; border: 1px solid #334155; }
+    
+    /* 我的錢包勾選區 */
+    .wallet-bar {
+      background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 16px;
+      border: 1px solid #334155;
+    }
+    .wallet-title { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 0.82rem; padding: 6px 12px; border-radius: 99px;
+      background: #0f172a; color: var(--muted); border: 1px solid #334155;
+      cursor: pointer; transition: all 0.15s; user-select: none;
+    }
+    .chip.active {
+      background: rgba(56, 189, 248, 0.18); color: var(--primary);
+      border-color: var(--primary); font-weight: 600;
+    }
+
+    /* 8大場景快捷鍵 */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+    .scene-btn {
+      background: var(--card); border: 1px solid #334155; border-radius: 14px;
+      padding: 14px 12px; text-align: left; color: var(--text); cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+    .scene-btn:active { transform: scale(0.97); }
+    .scene-btn.selected { border-color: var(--primary); background: #172554; }
+    .scene-icon { font-size: 1.4rem; margin-bottom: 4px; display: block; }
+    .scene-name { font-size: 0.95rem; font-weight: 700; display: block; }
+    .scene-sub { font-size: 0.72rem; color: var(--muted); display: block; margin-top: 2px; }
+
+    /* 結果卡片區 */
+    .result-box { display: none; animation: fadeIn 0.2s ease; }
+    .result-box.show { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .best-card {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+      border: 1.5px solid var(--accent); border-radius: 16px; padding: 16px; margin-bottom: 12px;
+    }
+    .tag-best { font-size: 0.72rem; font-weight: 700; color: #34d399; text-transform: uppercase; letter-spacing: 0.5px; }
+    .card-header { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 0; }
+    .card-name { font-size: 1.25rem; font-weight: 800; }
+    .card-rate { font-size: 1.5rem; font-weight: 900; color: #34d399; }
+    .plan-pill {
+      display: inline-block; background: rgba(16, 185, 129, 0.2); color: #a7f3d0;
+      padding: 4px 10px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px;
+    }
+    .tip-text { font-size: 0.85rem; color: #cbd5e1; line-height: 1.45; margin: 0; }
+
+    /* 聯盟行銷推薦位 */
+    .promo-card {
+      background: var(--card); border: 1px dashed #64748b; border-radius: 14px; padding: 14px;
+    }
+    .promo-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .promo-title { font-size: 0.95rem; font-weight: 700; color: var(--warn); }
+    .promo-btn {
+      display: block; width: 100%; text-align: center; margin-top: 10px;
+      background: var(--primary); color: #0f172a; font-weight: 700; font-size: 0.88rem;
+      padding: 10px; border-radius: 10px; text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💳 10秒刷卡神算</h1>
+    <span class="badge" id="verTag">載入中...</span>
+  </header>
+
+  <div class="wallet-bar">
+    <div class="wallet-title">
+      <span>👛 點選你皮夾裡的卡片（自動記憶）</span>
+    </div>
+    <div class="chips" id="walletChips"></div>
+  </div>
+
+  <div class="grid" id="sceneGrid"></div>
+
+  <div class="result-box" id="resultBox"></div>
+
+  <script>
+    let db = null;
+    let ownedIds = JSON.parse(localStorage.getItem('my_cards') || 'null');
+    let currentScene = null;
+
+    async function init() {
+      const res = await fetch('./cards.json');
+      db = await res.json();
+      document.getElementById('verTag').textContent = `規則 ${db.lastUpdated}`;
+
+      if (!ownedIds) {
+        ownedIds = db.cards.filter(c => c.defaultOwned).map(c => c.id);
+        localStorage.setItem('my_cards', JSON.stringify(ownedIds));
+      }
+      renderWallet();
+      renderScenes();
+    }
+
+    function renderWallet() {
+      const wrap = document.getElementById('walletChips');
+      wrap.innerHTML = db.cards.map(c => {
+        const active = ownedIds.includes(c.id) ? 'active' : '';
+        return `<div class="chip ${active}" onclick="toggleCard('${c.id}')">${c.name.replace('（加辦推薦）','')}</div>`;
+      }).join('');
+    }
+
+    function toggleCard(id) {
+      if (ownedIds.includes(id)) {
+        ownedIds = ownedIds.filter(x => x !== id);
+      } else {
+        ownedIds.push(id);
+      }
+      localStorage.setItem('my_cards', JSON.stringify(ownedIds));
+      renderWallet();
+      if (currentScene) selectScene(currentScene);
+    }
+
+    function renderScenes() {
+      const grid = document.getElementById('sceneGrid');
+      grid.innerHTML = db.scenarios.map(s => `
+        <button class="scene-btn" id="btn-${s.id}" onclick="selectScene('${s.id}')">
+          <span class="scene-icon">${s.icon}</span>
+          <span class="scene-name">${s.name}</span>
+          <span class="scene-sub">${s.sub}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectScene(sceneId) {
+      currentScene = sceneId;
+      document.querySelectorAll('.scene-btn').forEach(b => b.classList.remove('selected'));
+      document.getElementById(`btn-${sceneId}`).classList.add('selected');
+
+      const ownedCards = db.cards.filter(c => ownedIds.includes(c.id));
+      const unownedCards = db.cards.filter(c => !ownedIds.includes(c.id));
+
+      // 找出我擁有的卡片中回饋最高者
+      ownedCards.sort((a, b) => b.rules[sceneId].rate - a.rules[sceneId].rate);
+      const bestOwned = ownedCards[0];
+
+      // 找出未擁有卡片中回饋更高者（變現推薦位）
+      unownedCards.sort((a, b) => b.rules[sceneId].rate - a.rules[sceneId].rate);
+      const bestPromo = unownedCards[0];
+
+      const box = document.getElementById('resultBox');
+      let html = '';
+
+      if (bestOwned) {
+        const r = bestOwned.rules[sceneId];
+        html += `
+          <div class="best-card">
+            <div class="tag-best">✅ 你錢包裡最推薦刷這張</div>
+            <div class="card-header">
+              <span class="card-name">${bestOwned.name}</span>
+              <span class="card-rate">${r.rate}%</span>
+            </div>
+            <div class="plan-pill">⚡ ${r.plan}</div>
+            <p class="tip-text">${r.tip}</p>
+          </div>
+        `;
+      } else {
+        html += `<div class="promo-card"><p class="tip-text">請先在上方點選至少一張你持有的信用卡！</p></div>`;
+      }
+
+      if (bestPromo && (!bestOwned || bestPromo.rules[sceneId].rate > bestOwned.rules[sceneId].rate)) {
+        const pr = bestPromo.rules[sceneId];
+        html += `
+          <div class="promo-card">
+            <div class="promo-head">
+              <span class="promo-title">💡 換刷「${bestPromo.name.replace('（加辦推薦）','')}」可拿 ${pr.rate}%</span>
+            </div>
+            <p class="tip-text">${pr.tip}<br>🎁 ${bestPromo.affiliateBonus}</p>
+            <a class="promo-btn" href="${bestPromo.affiliateUrl}" target="_blank">查看官方申辦優惠 →</a>
+          </div>
+        `;
+      }
+
+      box.innerHTML = html;
+      box.classList.add('show');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    init();
+  </script>
+</body>
+</html>

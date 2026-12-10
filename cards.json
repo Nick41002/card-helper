@@ -1,0 +1,87 @@
+{
+  "lastUpdated": "2026-12",
+  "scenarios": [
+    { "id": "cvs", "icon": "🏪", "name": "超商 / 全聯", "sub": "7-11、全家、全聯" },
+    { "id": "dining", "icon": "🍜", "name": "餐飲 / 外送", "sub": "餐廳、UberEats、Foodpanda" },
+    { "id": "linepay", "icon": "📱", "name": "LINE Pay / 街口", "sub": "日常掃碼行動支付" },
+    { "id": "online", "icon": "🛒", "name": "網購電商", "sub": "蝦皮、MOMO、酷澎、PChome" },
+    { "id": "dept", "icon": "🛍️", "name": "百貨 / 實體店", "sub": "新光、遠百、Uniqlo、無印" },
+    { "id": "transport", "icon": "⛽", "name": "交通 / 加油充電", "sub": "中油、高鐵、Uber、充電樁" },
+    { "id": "travel", "icon": "✈️", "name": "機票 / 訂房旅遊", "sub": "華航長榮、Agoda、Klook" },
+    { "id": "overseas", "icon": "🇯🇵", "name": "海外 / 日韓消費", "sub": "日本、韓國、海外實體刷卡" }
+  ],
+  "cards": [
+    {
+      "id": "taishin_richart",
+      "name": "台新 Richart 卡",
+      "bank": "台新銀行",
+      "defaultOwned": true,
+      "affiliateUrl": "https://example.com/taishin-link",
+      "affiliateBonus": "新戶申辦最高享好禮（替換為你的聯盟連結）",
+      "rules": {
+        "cvs": { "rate": 2.0, "plan": "切換「集精選 / 假日刷」", "tip": "超商刷卡建議綁定台新 Pay（Pay著刷最高 3.8%）或週末假日刷拿 2%。" },
+        "dining": { "rate": 3.3, "plan": "切換「好饗刷」", "tip": "全台餐飲、外送平台享 3.3% 台新 Point（信用卡），結帳前確認 Richart Life 已切換。" },
+        "linepay": { "rate": 2.3, "plan": "切換「Pay著刷」", "tip": "綁定 LINE Pay 享 2.3%，若改用台新 Pay 最高可達 3.8%。" },
+        "online": { "rate": 3.3, "plan": "切換「數趣刷」", "tip": "蝦皮、momo、酷澎、PChome 等指定網購享 3.3% 回饋。" },
+        "dept": { "rate": 3.3, "plan": "切換「大筆刷」", "tip": "指定百貨、IKEA、Outlet 享 3.3% 無上限。" },
+        "transport": { "rate": 3.3, "plan": "切換「天天刷 / 好饗刷」", "tip": "台鐵、高鐵、中油直營加油享 3.3% 回饋。" },
+        "travel": { "rate": 3.3, "plan": "切換「玩旅刷」", "tip": "華航、長榮、Agoda、Booking、Klook 等享 3.3% 回饋。" },
+        "overseas": { "rate": 3.3, "plan": "切換「玩旅刷」", "tip": "海外實體與線上消費享 3.3% 回饋（免切海外方案亦享基本回饋，記得開「玩旅刷」拿滿 3.3%）。" }
+      }
+    },
+    {
+      "id": "cathay_cube",
+      "name": "國泰 CUBE 卡",
+      "bank": "國泰世華",
+      "defaultOwned": true,
+      "affiliateUrl": "https://example.com/cathay-link",
+      "affiliateBonus": "新戶辦卡首刷滿額贈小樹點",
+      "rules": {
+        "cvs": { "rate": 2.0, "plan": "切換「集精選」", "tip": "7-11、全家、全聯實體刷卡（含 Apple Pay）享 2% 小樹點無上限，排除菸品與代收。" },
+        "dining": { "rate": 3.0, "plan": "切換「樂饗購」", "tip": "國內指定餐飲、Uber Eats、foodpanda 享 3%（達成 Level 3 任務最高 3.3%）。" },
+        "linepay": { "rate": 0.3, "plan": "⚠️ 不建議綁 LINE Pay", "tip": "CUBE 綁 LINE Pay 只有 0.3% 一般消費！請改直接刷實體卡或 Apple Pay。" },
+        "online": { "rate": 3.0, "plan": "切換「玩數位」", "tip": "蝦皮、momo、PChome、Coupang 酷澎享 3%（Level 3 最高 3.3%）。" },
+        "dept": { "rate": 3.0, "plan": "切換「樂饗購」", "tip": "新光三越、遠東 SOGO、遠百、微風等指定百貨享 3%～3.3%。" },
+        "transport": { "rate": 2.0, "plan": "切換「集精選」", "tip": "中油直營加油、台灣高鐵、Uber、yoxi 享 2%～3.3%（留意高鐵屬趣旅行 3%）。" },
+        "travel": { "rate": 3.0, "plan": "切換「趣旅行」", "tip": "航空公司、飯店住宿、Agoda、Klook 享 3%～3.3% 小樹點無上限。" },
+        "overseas": { "rate": 3.0, "plan": "切換「趣旅行」", "tip": "海外實體消費享 3%～3.3% 無上限（可抵掉 1.5% 海外手續費還倒賺）。" }
+      }
+    },
+    {
+      "id": "ctbc_lol",
+      "name": "中信 英雄聯盟卡",
+      "bank": "中國信託",
+      "defaultOwned": true,
+      "affiliateUrl": "https://example.com/ctbc-link",
+      "affiliateBonus": "舊卡友可評估轉辦中信 uniopen 卡",
+      "rules": {
+        "cvs": { "rate": 1.0, "plan": "基本一般消費", "tip": "超商通常無高回饋，建議改用國泰 CUBE（集精選 2%）或台新 Richart。" },
+        "dining": { "rate": 1.0, "plan": "基本一般消費", "tip": "目前已無外送 10% 加碼，建議改刷台新 Richart（好饗刷 3.3%）。" },
+        "linepay": { "rate": 1.0, "plan": "基本一般消費", "tip": "一般消費 1%，建議改刷台新 Richart（Pay著刷 2.3%）。" },
+        "online": { "rate": 1.0, "plan": "指定遊戲平台才加碼", "tip": "僅 Steam、PlayStation、Nintendo 等遊戲平台有指定回饋，一般網購請改刷 Richart 或 CUBE。" },
+        "dept": { "rate": 1.0, "plan": "基本一般消費", "tip": "僅 1% 回饋，建議改用國泰 CUBE（樂饗購 3%）。" },
+        "transport": { "rate": 1.0, "plan": "基本一般消費", "tip": "僅 1% 回饋，建議改用台新 Richart（天天刷 3.3%）。" },
+        "travel": { "rate": 1.0, "plan": "基本一般消費", "tip": "僅 1% 回饋，建議改用國泰 CUBE（趣旅行 3%）。" },
+        "overseas": { "rate": 2.5, "plan": "海外實體消費", "tip": "海外消費 2.5%（扣 1.5% 手續費實賺 1%），不如刷台新 Richart 玩旅刷 3.3%。" }
+      }
+    },
+    {
+      "id": "sinopac_daway",
+      "name": "永豐 DAWAY 卡（加辦推薦）",
+      "bank": "永豐銀行",
+      "defaultOwned": false,
+      "affiliateUrl": "https://example.com/sinopac-daway",
+      "affiliateBonus": "LINE Pay 掃碼神卡！新戶最高享加碼回饋",
+      "rules": {
+        "cvs": { "rate": 4.5, "plan": "超商綁 LINE Pay 付款", "tip": "7-11、全家開啟 LINE Pay 綁定 DAWAY 卡，享新戶加碼高回饋（注意每月加碼上限）。" },
+        "dining": { "rate": 4.5, "plan": "餐廳掃 LINE Pay", "tip": "只要店家支援 LINE Pay，直接掃碼即可享加碼回饋，免切換權益。" },
+        "linepay": { "rate": 4.5, "plan": "無腦綁定 LINE Pay", "tip": "免切權益、免登錄，綁定 LINE Pay 消費享最高 4.5%～6% 回饋（視當期新戶活動與上限）。" },
+        "online": { "rate": 2.0, "plan": "國內一般消費", "tip": "若網購可用 LINE Pay 結帳享加碼；純刷卡則為 2% 無上限。" },
+        "dept": { "rate": 2.0, "plan": "國內一般消費", "tip": "國內一般消費 2% 無上限，若櫃位可刷 LINE Pay 則享加碼。" },
+        "transport": { "rate": 2.0, "plan": "國內一般消費", "tip": "國內一般消費 2% 無上限。" },
+        "travel": { "rate": 2.0, "plan": "國內一般消費", "tip": "海外/旅遊建議改用海外加碼方案。" },
+        "overseas": { "rate": 3.0, "plan": "海外消費無上限", "tip": "海外消費享 3% 無上限（免切換權益，適合當海外無腦備用卡）。" }
+      }
+    }
+  ]
+}
