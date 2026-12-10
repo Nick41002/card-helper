@@ -25,7 +25,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0; padding: 16px 16px 40px;
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Noto Sans TC", "Segoe UI", sans-serif;
       background: var(--bg); color: var(--ink);
       max-width: 480px; margin-inline: auto;
     }
@@ -35,15 +35,13 @@
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 7px; }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
     .brand h1 { font-size: 1.15rem; margin: 0; font-weight: 800; letter-spacing: -0.2px; }
-    .ver-pill {
-      font-size: 0.68rem; background: var(--sub); color: var(--muted);
-      padding: 2px 7px; border-radius: 99px; font-weight: 700;
-    }
+    .update-stamp { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+
     .wallet-toggle {
       background: var(--paper); color: var(--ink); border: 1px solid var(--line);
-      padding: 7px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700;
+      padding: 7px 13px; border-radius: 99px; font-size: 0.8rem; font-weight: 700;
       cursor: pointer; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 5px;
     }
     .wallet-toggle:active { transform: scale(0.97); }
@@ -56,34 +54,53 @@
     }
     .wallet-drawer.open { display: block; animation: slideDown 0.18s ease; }
     @keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-    .card-filter {
-      width: 100%; padding: 8px 12px; font-size: 0.82rem; border-radius: 10px;
-      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
-      margin: 8px 0 10px; outline: none;
+    
+    .wallet-tools {
+      display: flex; gap: 6px; align-items: center; margin: 8px 0 10px;
     }
-    .wallet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-height: 240px; overflow-y: auto; }
+    .card-filter {
+      flex: 1; min-width: 0; padding: 8px 11px; font-size: 0.8rem; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink); outline: none;
+    }
+    .owned-only-btn {
+      flex-shrink: 0; padding: 8px 10px; font-size: 0.75rem; font-weight: 700;
+      border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
+      color: var(--muted); cursor: pointer; transition: all 0.15s;
+    }
+    .owned-only-btn.active {
+      background: var(--ink); color: var(--paper); border-color: var(--ink);
+    }
+
+    .wallet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-height: 250px; overflow-y: auto; }
     .w-card {
       border: 1px solid transparent; border-radius: 12px; padding: 8px;
       background: var(--bg); cursor: pointer; display: flex; align-items: center; gap: 8px;
-      opacity: 0.52; transition: opacity 0.15s, background 0.15s; user-select: none;
+      opacity: 0.5; transition: opacity 0.15s, background 0.15s; user-select: none;
     }
     .w-card.active {
       background: var(--amber-soft); opacity: 1;
       border-color: rgba(217, 119, 6, 0.35);
     }
 
-    .mini-card-art {
-      width: 38px; height: 24px; border-radius: 4px; flex-shrink: 0;
+    /* 迷你卡面：有圖純顯示圓角圖片，無圖才顯示漸層色塊 */
+    .mini-card-wrap {
+      width: 42px; height: 27px; border-radius: 5px; flex-shrink: 0;
       position: relative; overflow: hidden;
-      display: flex; align-items: flex-end; padding: 2px 4px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
     }
-    .mini-card-art img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: 2; }
+    .mini-card-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 4px;
+    }
+    .mini-card-fallback {
+      width: 100%; height: 100%; display: flex; align-items: flex-end; padding: 2px 4px;
+      position: relative;
+    }
     .mini-chip {
       width: 6px; height: 4px; background: #fbbf24; border-radius: 1px;
-      position: absolute; top: 4px; left: 4px; opacity: 0.9; z-index: 1;
+      position: absolute; top: 4px; left: 4px; opacity: 0.9;
     }
-    .mini-bank { font-size: 5.5px; color: #fff; font-weight: 800; letter-spacing: 0.2px; z-index: 1; }
-    .w-card-name { font-size: 0.75rem; font-weight: 700; line-height: 1.25; }
+    .mini-bank { font-size: 5.5px; color: #fff; font-weight: 800; letter-spacing: 0.2px; }
+    .w-card-name { font-size: 0.74rem; font-weight: 700; line-height: 1.25; }
 
     /* 搜尋框 */
     .search-wrap { position: relative; margin-bottom: 14px; }
@@ -115,9 +132,7 @@
       box-shadow: var(--shadow-sm); font-size: 0.8rem; font-weight: 700; color: var(--ink);
     }
     .q-pill:active { transform: scale(0.96); }
-    .q-tag {
-      font-size: 0.65rem; padding: 1px 6px; border-radius: 99px; font-weight: 700;
-    }
+    .q-tag { font-size: 0.65rem; padding: 1px 6px; border-radius: 99px; font-weight: 700; }
     .q-tag.personal { background: var(--green-soft); color: var(--green); }
     .q-tag.hot { background: var(--amber-soft); color: var(--amber); }
 
@@ -130,9 +145,7 @@
       padding: 10px 4px; text-align: center; cursor: pointer;
       box-shadow: var(--shadow-sm); transition: all 0.15s;
     }
-    .cat-card.active {
-      background: var(--ink); color: var(--paper); border-color: var(--ink);
-    }
+    .cat-card.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
     .cat-icon { font-size: 1.2rem; display: block; margin-bottom: 3px; }
     .cat-name { font-size: 0.74rem; font-weight: 700; display: block; }
 
@@ -167,8 +180,8 @@
 
     /* 底部秒開結果抽屜 */
     .sheet-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(44, 41, 37, 0.38);
-      z-index: 90; backdrop-filter: blur(2px);
+      display: none; position: fixed; inset: 0; background: rgba(44, 41, 37, 0.42);
+      z-index: 90; backdrop-filter: blur(3px);
     }
     .sheet-backdrop.show { display: block; }
 
@@ -176,53 +189,81 @@
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
       max-width: 480px; margin-inline: auto;
       background: var(--bg);
-      border-radius: 22px 22px 0 0; padding: 18px 16px 30px;
-      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.12);
-      transform: translateY(105%); transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
-      max-height: 90vh; overflow-y: auto;
+      border-radius: 24px 24px 0 0; padding: 18px 16px 32px;
+      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.14);
+      transform: translateY(105%); transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+      max-height: 92vh; overflow-y: auto;
     }
     .bottom-sheet.show { transform: translateY(0); }
 
-    .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .sheet-merchant { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 800; }
     .close-btn {
       background: var(--paper); border: 1px solid var(--line); border-radius: 99px;
       padding: 5px 12px; font-size: 0.78rem; font-weight: 700; color: var(--muted); cursor: pointer;
     }
 
-    /* 主推卡片區塊（放大卡面圖片視覺優先，文字精簡） */
-    .winner-box {
-      background: var(--green-soft); border: 1px solid rgba(21, 128, 61, 0.2);
-      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+    /* ================= Apple Wallet 尊榮大卡面展示區 ================= */
+    .wallet-hero-stage {
+      background: linear-gradient(180deg, #eae5dc 0%, #f4f1ea 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px; padding: 18px 16px 14px; margin-bottom: 12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
     }
-    .winner-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-    .big-card-art {
-      width: 96px; height: 60px; border-radius: 8px;
-      position: relative; overflow: hidden; flex-shrink: 0;
-      display: flex; align-items: flex-end; padding: 5px 7px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+    .hero-card-wrap {
+      width: 240px; height: 151px; margin: 0 auto 14px;
+      border-radius: 14px; position: relative; overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      box-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.26), 0 4px 10px -2px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s ease;
     }
-    .big-card-art::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 55%);
+    .hero-card-wrap::after {
+      content: ""; position: absolute; inset: 0; border-radius: 14px;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 48%);
       pointer-events: none; z-index: 3;
     }
-    .big-card-art img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: 2; }
-    .big-card-art .mini-chip { width: 13px; height: 9px; top: 10px; left: 9px; border-radius: 2px; }
-    .big-card-art .mini-bank { font-size: 8px; letter-spacing: 0.5px; }
+    .hero-card-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 13px;
+    }
+    .hero-card-fallback {
+      width: 100%; height: 100%; padding: 16px 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative;
+    }
+    .hero-chip {
+      width: 32px; height: 23px; border-radius: 5px;
+      background: linear-gradient(135deg, #fde68a 0%, #d97706 100%);
+      opacity: 0.92; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15);
+    }
+    .hero-bank-row {
+      display: flex; justify-content: space-between; align-items: flex-end; color: #fff;
+    }
+    .hero-bank-code { font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px; opacity: 0.85; }
+    .hero-card-title-on-art { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.3px; }
 
-    .winner-title-wrap { flex: 1; min-width: 0; }
-    .winner-label { font-size: 0.7rem; font-weight: 700; color: var(--green); margin-bottom: 2px; }
-    .winner-name { font-size: 0.94rem; font-weight: 800; color: var(--ink); line-height: 1.25; }
-    .winner-rate { font-size: 1.55rem; font-weight: 900; color: var(--green); flex-shrink: 0; }
+    /* 卡片下方資訊摘要條 */
+    .hero-info-panel {
+      background: var(--paper); border-radius: 14px; padding: 12px 14px;
+      border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+    }
+    .hero-info-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 8px;
+    }
+    .hero-meta-left { min-width: 0; }
+    .hero-badge-label { font-size: 0.7rem; font-weight: 700; color: var(--green); margin-bottom: 2px; }
+    .hero-card-name { font-size: 0.98rem; font-weight: 800; color: var(--ink); }
+    .hero-rate-num { font-size: 1.65rem; font-weight: 900; color: var(--green); letter-spacing: -0.5px; flex-shrink: 0; }
 
     .plan-tag {
-      display: inline-block; background: var(--green); color: #fff;
-      padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; margin-bottom: 6px;
+      display: inline-block; background: var(--green-soft); color: var(--green);
+      border: 1px solid rgba(21, 128, 61, 0.25);
+      padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; margin-bottom: 7px;
     }
     .tip-p { font-size: 0.8rem; line-height: 1.5; margin: 0; color: var(--ink); }
 
-    /* 回饋金額視覺化比較圖（支援皮夾內多張排名＋最後推薦） */
+    /* 回饋金額視覺化比較圖 */
     .compare-box {
       background: var(--paper); border: 1px solid var(--line);
       border-radius: 16px; padding: 13px; margin-bottom: 12px;
@@ -249,16 +290,12 @@
     .bar-row:last-child { margin-bottom: 0; }
     .bar-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.77rem; font-weight: 700; margin-bottom: 4px; gap: 6px; }
     .bar-card-label { display: flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .rank-tag {
-      font-size: 0.64rem; padding: 1px 5px; border-radius: 5px; font-weight: 800; flex-shrink: 0;
-    }
+    .rank-tag { font-size: 0.64rem; padding: 1px 5px; border-radius: 5px; font-weight: 800; flex-shrink: 0; }
     .rank-1 { background: var(--green-soft); color: var(--green); }
     .rank-other { background: var(--sub); color: var(--muted); }
     .rank-suggest { background: var(--amber-soft); color: #b45309; }
 
-    .bar-track {
-      width: 100%; height: 9px; background: var(--sub); border-radius: 99px; overflow: hidden;
-    }
+    .bar-track { width: 100%; height: 9px; background: var(--sub); border-radius: 99px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
     .fill-win { background: #16a34a; }
     .fill-lose { background: #c7c2ba; }
@@ -279,13 +316,17 @@
       font-weight: 700; font-size: 0.84rem; padding: 10px; border-radius: 10px;
       text-decoration: none;
     }
+
+    .sheet-footer-date {
+      text-align: center; font-size: 0.7rem; color: var(--muted); margin-top: 12px; font-weight: 600;
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
       <h1>📒 10秒刷卡手帳</h1>
-      <span class="ver-pill">2026.12</span>
+      <span class="update-stamp" id="headerUpdateDate">最後更新：2026/12/10</span>
     </div>
     <button class="wallet-toggle" onclick="toggleWalletDrawer()">
       <span>👛 我的皮夾 (<span id="ownedCount">0</span>)</span>
@@ -295,10 +336,13 @@
 
   <div class="wallet-drawer" id="walletDrawer">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span style="font-size:0.75rem; font-weight:700; color:var(--muted);">點選持有卡片（關閉後自動置頂排序）：</span>
+      <span style="font-size:0.75rem; font-weight:700; color:var(--muted);">點選持有卡片（關閉後自動置頂）：</span>
       <button onclick="toggleWalletDrawer()" style="border:none; background:var(--ink); color:#fff; border-radius:8px; font-size:0.72rem; font-weight:700; padding:4px 10px; cursor:pointer;">完成</button>
     </div>
-    <input type="text" class="card-filter" id="cardSearchInput" placeholder="搜尋銀行或卡名（如：玉山、富邦、CUBE）..." oninput="renderWallet()" />
+    <div class="wallet-tools">
+      <input type="text" class="card-filter" id="cardSearchInput" placeholder="搜尋銀行或卡名..." oninput="renderWallet()" />
+      <button class="owned-only-btn" id="ownedOnlyBtn" onclick="toggleOwnedFilter()">只顯示我擁有的卡</button>
+    </div>
     <div class="wallet-grid" id="walletGrid"></div>
   </div>
 
@@ -333,11 +377,9 @@
   </div>
 
   <script>
-    const APP_VERSION = "2026.12.v6";
+    const APP_VERSION = "2026.12.v7";
+    const LAST_UPDATED = "2026/12/10";
 
-    // ================= 信用卡與店家資料庫 =================
-    // 信用卡圖片設定說明：將卡面圖片（如 richart.png、cube.png）上傳到 GitHub 同資料夾，
-    // 填入 cardImage 欄位即可顯示真實卡面；若尚未上傳圖片，會自動顯示下方漸層卡面不破圖。
     const db = {
       "categories": [
         { "id": "網購", "name": "網購電商", "icon": "🛒" },
@@ -758,12 +800,14 @@
     let ownedIds = JSON.parse(localStorage.getItem('my_cards') || 'null');
     let usageStats = JSON.parse(localStorage.getItem('merchant_usage') || '{}');
     let walletOrder = [];
+    let filterOwnedOnly = false;
     let activeCat = '網購';
     let currentMerchantId = null;
     let customSpend = null;
     let isSheetOpen = false;
 
     function init() {
+      document.getElementById('headerUpdateDate').textContent = `最後更新：${LAST_UPDATED}`;
       if (!ownedIds || !Array.isArray(ownedIds) || ownedIds.length === 0) {
         ownedIds = db.cards.filter(c => c.defaultOwned).map(c => c.id);
         localStorage.setItem('my_cards', JSON.stringify(ownedIds));
@@ -793,22 +837,63 @@
       }
     }
 
-    function renderCardArt(card, isBig) {
-      const cls = isBig ? 'big-card-art' : 'mini-card-art';
-      const imgTag = card.cardImage ? `<img src="${card.cardImage}" alt="${card.name}" onerror="this.remove()" />` : '';
-      return `
-        <div class="${cls}" style="background:${card.cardGradient}">
-          ${imgTag}
-          <div class="mini-chip"></div>
-          <span class="mini-bank">${card.bank}</span>
-        </div>
-      `;
+    function toggleOwnedFilter() {
+      filterOwnedOnly = !filterOwnedOnly;
+      document.getElementById('ownedOnlyBtn').classList.toggle('active', filterOwnedOnly);
+      renderWallet();
+    }
+
+    // 有圖片則純粹使用圖片並自動圓角（完全不疊加底層色塊與假晶片）；無圖片或破圖時才切換為漸層色塊
+    function renderCardArt(card, isHero) {
+      if (isHero) {
+        const fallbackHtml = `
+          <div class="hero-card-fallback" style="background:${card.cardGradient}">
+            <div class="hero-chip"></div>
+            <div class="hero-bank-row">
+              <span class="hero-bank-code">${card.bank}</span>
+              <span class="hero-card-title-on-art">${card.name}</span>
+            </div>
+          </div>
+        `;
+        if (card.cardImage) {
+          return `
+            <div class="hero-card-wrap">
+              <img src="${card.cardImage}" alt="${card.name}" onerror="this.outerHTML=\`${fallbackHtml.replace(/"/g, '&quot;').replace(/\n/g, '')}\`" />
+            </div>
+          `;
+        }
+        return `<div class="hero-card-wrap">${fallbackHtml}</div>`;
+      } else {
+        const fallbackHtml = `
+          <div class="mini-card-fallback" style="background:${card.cardGradient}">
+            <div class="mini-chip"></div>
+            <span class="mini-bank">${card.bank}</span>
+          </div>
+        `;
+        if (card.cardImage) {
+          return `
+            <div class="mini-card-wrap">
+              <img src="${card.cardImage}" alt="${card.name}" onerror="this.outerHTML=\`${fallbackHtml.replace(/"/g, '&quot;').replace(/\n/g, '')}\`" />
+            </div>
+          `;
+        }
+        return `<div class="mini-card-wrap">${fallbackHtml}</div>`;
+      }
     }
 
     function renderWallet() {
       document.getElementById('ownedCount').textContent = ownedIds.length;
       const q = (document.getElementById('cardSearchInput')?.value || '').trim().toLowerCase();
-      const list = walletOrder.filter(c => !q || c.name.toLowerCase().includes(q) || c.bank.toLowerCase().includes(q));
+      const list = walletOrder.filter(c => {
+        const matchOwned = !filterOwnedOnly || ownedIds.includes(c.id);
+        const matchText = !q || c.name.toLowerCase().includes(q) || c.bank.toLowerCase().includes(q);
+        return matchOwned && matchText;
+      });
+
+      if (list.length === 0) {
+        document.getElementById('walletGrid').innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:16px; font-size:0.78rem; color:var(--muted);">沒有符合條件的卡片</div>`;
+        return;
+      }
 
       document.getElementById('walletGrid').innerHTML = list.map(c => {
         const active = ownedIds.includes(c.id) ? 'active' : '';
@@ -957,17 +1042,19 @@
         );
 
         html += `
-          <div class="winner-box">
-            <div class="winner-head">
-              ${renderCardArt(bestOwned, true)}
-              <div class="winner-title-wrap">
-                <div class="winner-label">✅ 皮夾內最高回饋</div>
-                <div class="winner-name">${bestOwned.name}</div>
+          <div class="wallet-hero-stage">
+            ${renderCardArt(bestOwned, true)}
+            <div class="hero-info-panel">
+              <div class="hero-info-top">
+                <div class="hero-meta-left">
+                  <div class="hero-badge-label">✅ 皮夾內最高回饋</div>
+                  <div class="hero-card-name">${bestOwned.name}</div>
+                </div>
+                <div class="hero-rate-num">${r.rate}%</div>
               </div>
-              <div class="winner-rate">${r.rate}%</div>
+              <div class="plan-tag">⚡ ${r.plan}</div>
+              <p class="tip-p">${r.tip}</p>
             </div>
-            <div class="plan-tag">⚡ ${r.plan}</div>
-            <p class="tip-p">${r.tip}</p>
           </div>
 
           <div class="compare-box">
@@ -982,7 +1069,6 @@
             </div>
         `;
 
-        // 依序列出皮夾內第 1 名至第 4 名卡片比較
         topOwnedList.forEach((card, idx) => {
           const cr = card.activeRule;
           const dollar = Math.round(spend * cr.rate / 100);
@@ -1006,7 +1092,6 @@
           `;
         });
 
-        // 最後才顯示未持有之建議卡片比較條
         if (bestPromo && bestPromo.activeRule.rate > r.rate) {
           const pr = bestPromo.activeRule;
           const promoDollar = Math.round(spend * pr.rate / 100);
@@ -1036,6 +1121,8 @@
           </div>
         `;
       }
+
+      html += `<div class="sheet-footer-date">優惠規則最後更新日期：${LAST_UPDATED}（實際回饋以各銀行官網公告為準）</div>`;
 
       document.getElementById('sheetContent').innerHTML = html;
       document.getElementById('backdrop').classList.add('show');
