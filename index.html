@@ -48,7 +48,7 @@
     }
     .wallet-toggle:active { transform: scale(0.97); }
 
-    /* 收折式我的皮夾抽屜（無粗框極簡風） */
+    /* 收折式我的皮夾抽屜 */
     .wallet-drawer {
       display: none; background: var(--paper); border: 1px solid var(--line);
       border-radius: 16px; padding: 14px; margin-bottom: 14px;
@@ -73,14 +73,14 @@
     }
 
     .mini-card-art {
-      width: 34px; height: 22px; border-radius: 4px; flex-shrink: 0;
+      width: 38px; height: 24px; border-radius: 4px; flex-shrink: 0;
       position: relative; overflow: hidden;
       display: flex; align-items: flex-end; padding: 2px 4px;
     }
-    .mini-card-art img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+    .mini-card-art img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: 2; }
     .mini-chip {
       width: 6px; height: 4px; background: #fbbf24; border-radius: 1px;
-      position: absolute; top: 4px; left: 4px; opacity: 0.9;
+      position: absolute; top: 4px; left: 4px; opacity: 0.9; z-index: 1;
     }
     .mini-bank { font-size: 5.5px; color: #fff; font-weight: 800; letter-spacing: 0.2px; z-index: 1; }
     .w-card-name { font-size: 0.75rem; font-weight: 700; line-height: 1.25; }
@@ -136,7 +136,7 @@
     .cat-icon { font-size: 1.2rem; display: block; margin-bottom: 3px; }
     .cat-name { font-size: 0.74rem; font-weight: 700; display: block; }
 
-    /* 第二層：展開的具體店家（清爽無粗框） */
+    /* 第二層：展開的具體店家 */
     .sub-panel {
       background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
       padding: 12px; box-shadow: var(--shadow-sm);
@@ -165,7 +165,7 @@
     .m-logo-box.sm .m-badge-text { font-size: 0.62rem; }
     .m-name { font-size: 0.78rem; font-weight: 700; line-height: 1.25; }
 
-    /* 底部秒開結果抽屜（無粗黑框乾淨版） */
+    /* 底部秒開結果抽屜 */
     .sheet-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(44, 41, 37, 0.38);
       z-index: 90; backdrop-filter: blur(2px);
@@ -179,7 +179,7 @@
       border-radius: 22px 22px 0 0; padding: 18px 16px 30px;
       box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.12);
       transform: translateY(105%); transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
-      max-height: 88vh; overflow-y: auto;
+      max-height: 90vh; overflow-y: auto;
     }
     .bottom-sheet.show { transform: translateY(0); }
 
@@ -190,31 +190,39 @@
       padding: 5px 12px; font-size: 0.78rem; font-weight: 700; color: var(--muted); cursor: pointer;
     }
 
-    /* 主推卡片區塊 */
+    /* 主推卡片區塊（放大卡面圖片視覺優先，文字精簡） */
     .winner-box {
       background: var(--green-soft); border: 1px solid rgba(21, 128, 61, 0.2);
       border-radius: 16px; padding: 14px; margin-bottom: 12px;
     }
-    .winner-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .winner-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
     .big-card-art {
-      width: 54px; height: 34px; border-radius: 6px;
+      width: 96px; height: 60px; border-radius: 8px;
       position: relative; overflow: hidden; flex-shrink: 0;
-      display: flex; align-items: flex-end; padding: 3px 5px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      display: flex; align-items: flex-end; padding: 5px 7px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.16);
     }
-    .big-card-art img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
-    .winner-title-wrap { flex: 1; }
-    .winner-label { font-size: 0.72rem; font-weight: 700; color: var(--green); }
-    .winner-name { font-size: 1.1rem; font-weight: 800; }
-    .winner-rate { font-size: 1.55rem; font-weight: 900; color: var(--green); }
+    .big-card-art::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 55%);
+      pointer-events: none; z-index: 3;
+    }
+    .big-card-art img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: 2; }
+    .big-card-art .mini-chip { width: 13px; height: 9px; top: 10px; left: 9px; border-radius: 2px; }
+    .big-card-art .mini-bank { font-size: 8px; letter-spacing: 0.5px; }
+
+    .winner-title-wrap { flex: 1; min-width: 0; }
+    .winner-label { font-size: 0.7rem; font-weight: 700; color: var(--green); margin-bottom: 2px; }
+    .winner-name { font-size: 0.94rem; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .winner-rate { font-size: 1.55rem; font-weight: 900; color: var(--green); flex-shrink: 0; }
 
     .plan-tag {
       display: inline-block; background: var(--green); color: #fff;
-      padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px;
+      padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; margin-bottom: 6px;
     }
-    .tip-p { font-size: 0.82rem; line-height: 1.5; margin: 0; color: var(--ink); }
+    .tip-p { font-size: 0.8rem; line-height: 1.5; margin: 0; color: var(--ink); }
 
-    /* 回饋金額視覺化比較圖（含 500/3000/10000 + 自訂輸入） */
+    /* 回饋金額視覺化比較圖（支援皮夾內多張排名＋最後推薦） */
     .compare-box {
       background: var(--paper); border: 1px solid var(--line);
       border-radius: 16px; padding: 13px; margin-bottom: 12px;
@@ -239,9 +247,17 @@
 
     .bar-row { margin-bottom: 10px; }
     .bar-row:last-child { margin-bottom: 0; }
-    .bar-meta { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
+    .bar-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.77rem; font-weight: 700; margin-bottom: 4px; gap: 6px; }
+    .bar-card-label { display: flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rank-tag {
+      font-size: 0.64rem; padding: 1px 5px; border-radius: 5px; font-weight: 800; flex-shrink: 0;
+    }
+    .rank-1 { background: var(--green-soft); color: var(--green); }
+    .rank-other { background: var(--sub); color: var(--muted); }
+    .rank-suggest { background: var(--amber-soft); color: #b45309; }
+
     .bar-track {
-      width: 100%; height: 10px; background: var(--sub); border-radius: 99px; overflow: hidden;
+      width: 100%; height: 9px; background: var(--sub); border-radius: 99px; overflow: hidden;
     }
     .bar-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
     .fill-win { background: #16a34a; }
@@ -249,18 +265,18 @@
     .fill-promo { background: #f59e0b; }
     .earn-badge {
       background: var(--green-soft); color: var(--green);
-      padding: 1px 6px; border-radius: 6px; font-size: 0.72rem; margin-left: 4px; font-weight: 800;
+      padding: 1px 6px; border-radius: 6px; font-size: 0.7rem; margin-left: 4px; font-weight: 800;
     }
 
-    /* 變現推薦行動條 */
+    /* 客觀中立的卡片資訊參考區 */
     .promo-strip {
-      background: var(--amber-soft); border: 1px solid rgba(217, 119, 6, 0.25);
-      border-radius: 14px; padding: 12px;
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 14px; padding: 13px; box-shadow: var(--shadow-sm);
     }
     .promo-btn {
       display: block; width: 100%; text-align: center; margin-top: 9px;
-      background: var(--amber); color: #fff;
-      font-weight: 700; font-size: 0.85rem; padding: 10px; border-radius: 10px;
+      background: var(--ink); color: var(--paper);
+      font-weight: 700; font-size: 0.84rem; padding: 10px; border-radius: 10px;
       text-decoration: none;
     }
   </style>
@@ -291,20 +307,17 @@
     <input type="text" class="search-input" id="searchInput" placeholder="直接搜店家：PChome、蝦皮、全聯、7-11..." oninput="onSearchInput()" />
   </div>
 
-  <!-- 熱門與個人最常使用快捷列 -->
   <div class="section-title">
     <span>🔥 常用與大家都在刷</span>
-    <span style="font-size:0.68rem; font-weight:500;">點擊秒看攻略</span>
+    <span style="font-size:0.68rem; font-weight:500;">點擊查看優惠</span>
   </div>
   <div class="quick-strip" id="quickStrip"></div>
 
-  <!-- 第一層：大分類選擇（不再一次炸出所有店家） -->
   <div class="section-title" id="catTitle">
     <span>📂 選擇消費場景分類</span>
   </div>
   <div class="cat-grid" id="catGrid"></div>
 
-  <!-- 第二層：該分類下的具體店家 -->
   <div class="sub-panel">
     <div class="section-title" id="subPanelTitle" style="margin-bottom:10px;"></div>
     <div class="merchant-grid" id="merchantGrid"></div>
@@ -320,8 +333,11 @@
   </div>
 
   <script>
-    const APP_VERSION = "2026.12.v5";
+    const APP_VERSION = "2026.12.v6";
 
+    // ================= 信用卡與店家資料庫 =================
+    // 信用卡圖片設定說明：將卡面圖片（如 richart.png、cube.png）上傳到 GitHub 同資料夾，
+    // 填入 cardImage 欄位即可顯示真實卡面；若尚未上傳圖片，會自動顯示下方漸層卡面不破圖。
     const db = {
       "categories": [
         { "id": "網購", "name": "網購電商", "icon": "🛒" },
@@ -365,10 +381,10 @@
           "name": "台新 Richart 卡",
           "bank": "TAISHIN",
           "cardGradient": "linear-gradient(135deg, #be123c 0%, #881337 100%)",
-          "cardImage": "",
+          "cardImage": "./richart.png",
           "defaultOwned": true,
           "affiliateUrl": "https://www.taishinbank.com.tw/",
-          "affiliateBonus": "台新官網｜切換權益享最高 3.3%~3.8%",
+          "affiliateBonus": "台新銀行官網｜切換權益享最高 3.3%~3.8%",
           "rules": {
             "pchome": { "rate": 3.3, "plan": "切換「數趣刷」", "tip": "PChome 刷卡享 3.3% 回饋，結帳前先開 Richart Life 確認權益。" },
             "shopee": { "rate": 3.3, "plan": "切換「數趣刷」", "tip": "蝦皮購物享 3.3% 回饋（排除代收與票券）。" },
@@ -399,7 +415,7 @@
           "name": "國泰世華 CUBE 卡",
           "bank": "CATHAY",
           "cardGradient": "linear-gradient(135deg, #047857 0%, #064e3b 100%)",
-          "cardImage": "",
+          "cardImage": "./cube.png",
           "defaultOwned": true,
           "affiliateUrl": "https://www.cathaybk.com.tw/cathaybk/",
           "affiliateBonus": "國泰世華官網｜五大權益自由切換 2%~3.3%",
@@ -586,7 +602,7 @@
           "cardImage": "",
           "defaultOwned": false,
           "affiliateUrl": "https://bank.sinopac.com/",
-          "affiliateBonus": "永豐銀行官網｜LINE Pay 掃碼神卡",
+          "affiliateBonus": "永豐銀行官網｜LINE Pay 行動支付回饋",
           "rules": {
             "pchome": { "rate": 4.5, "plan": "結帳改選 LINE Pay", "tip": "PChome 支援 LINE Pay，綁 DAWAY 卡免切權益享加碼！" },
             "momo": { "rate": 4.5, "plan": "結帳改選 LINE Pay", "tip": "momo 結帳用 LINE Pay 付款享加碼回饋。" },
@@ -728,7 +744,6 @@
       ]
     };
 
-    // 自動版本更新機制
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
     }
@@ -760,7 +775,6 @@
       renderMerchants();
     }
 
-    // 只有在初始化與關閉皮夾時才重新排序，避免點選當下畫面跳動
     function sortWalletOrder() {
       walletOrder = [...db.cards].sort((a, b) => {
         const aOwn = ownedIds.includes(a.id) ? 1 : 0;
@@ -774,7 +788,6 @@
       const open = d.classList.toggle('open');
       document.getElementById('drawerArrow').textContent = open ? '▲' : '▼';
       if (!open) {
-        // 關閉皮夾時才把剛勾選的卡片整理到最頂端，下次開啟即在最上方
         sortWalletOrder();
         renderWallet();
       }
@@ -811,7 +824,6 @@
     function toggleCard(id) {
       ownedIds = ownedIds.includes(id) ? ownedIds.filter(x => x !== id) : [...ownedIds, id];
       localStorage.setItem('my_cards', JSON.stringify(ownedIds));
-      // 僅更新勾選視覺狀態，不重排順序，也不觸發底部彈窗跳出
       renderWallet();
       if (isSheetOpen && currentMerchantId) {
         openMerchantSheet(currentMerchantId, customSpend, false);
@@ -830,7 +842,6 @@
       `;
     }
 
-    // 渲染「個人最常使用（自動統計）」＋「大家都在刷（社群熱門）」
     function renderQuickStrip() {
       const personalIds = Object.entries(usageStats)
         .filter(([, count]) => count > 0)
@@ -859,7 +870,6 @@
       `).join('');
     }
 
-    // 第一層：大分類
     function renderCategories() {
       document.getElementById('catGrid').innerHTML = db.categories.map(c => `
         <div class="cat-card ${c.id === activeCat ? 'active' : ''}" onclick="selectCategory('${c.id}')">
@@ -880,7 +890,6 @@
       renderMerchants();
     }
 
-    // 第二層：只展開目前選中分類（或搜尋關鍵字）的店家，避免一次炸出全部
     function renderMerchants() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const catObj = db.categories.find(c => c.id === activeCat);
@@ -891,7 +900,7 @@
         document.getElementById('subPanelTitle').innerHTML = `<span>🔍 搜尋「${q}」結果 (${list.length})</span>`;
       } else {
         list = db.merchants.filter(m => m.tag === activeCat);
-        document.getElementById('subPanelTitle').innerHTML = `<span>${catObj.icon} ${catObj.name} 店家 (${list.length})</span><span style="font-weight:500;">點選查看回饋</span>`;
+        document.getElementById('subPanelTitle').innerHTML = `<span>${catObj.icon} ${catObj.name} (${list.length})</span><span style="font-weight:500;">點選查看優惠</span>`;
       }
 
       document.getElementById('merchantGrid').innerHTML = list.map(m => `
@@ -906,7 +915,6 @@
       currentMerchantId = mId;
       isSheetOpen = true;
 
-      // 累計個人使用次數並更新上方快捷列
       if (recordUsage) {
         usageStats[mId] = (usageStats[mId] || 0) + 1;
         localStorage.setItem('merchant_usage', JSON.stringify(usageStats));
@@ -917,7 +925,7 @@
       const spend = overrideSpend !== null ? overrideSpend : (m.defaultSpend || 500);
       customSpend = spend;
 
-      document.getElementById('sheetTitle').innerHTML = `${getLogoHtml(m, true)} <span>${m.name} 刷卡攻略</span>`;
+      document.getElementById('sheetTitle').innerHTML = `${getLogoHtml(m, true)} <span>${m.name} 刷卡優惠</span>`;
 
       const getRule = (card) => card.rules[mId] || { rate: 1.0, plan: "一般消費 1%", tip: "此店家未列入該卡指定加碼通路，僅享一般消費基本回饋。" };
 
@@ -938,21 +946,22 @@
       if (bestOwned) {
         const r = bestOwned.activeRule;
         const winDollar = Math.round(spend * r.rate / 100);
-        const loseRate = secondOwned ? secondOwned.activeRule.rate : 1.0;
-        const loseName = secondOwned ? secondOwned.name : '一般 1% 卡片';
-        const loseDollar = Math.round(spend * loseRate / 100);
-        const diffDollar = Math.max(0, winDollar - loseDollar);
+        const secondDollar = secondOwned ? Math.round(spend * secondOwned.activeRule.rate / 100) : Math.round(spend * 0.01);
+        const diffDollar = Math.max(0, winDollar - secondDollar);
 
-        const maxRate = Math.max(r.rate, bestPromo ? bestPromo.activeRule.rate : 0, 5);
-        const winWidth = Math.min(100, Math.round((r.rate / maxRate) * 100));
-        const loseWidth = Math.min(100, Math.round((loseRate / maxRate) * 100));
+        const topOwnedList = ownedCards.slice(0, 4);
+        const maxRate = Math.max(
+          ...topOwnedList.map(c => c.activeRule.rate),
+          bestPromo ? bestPromo.activeRule.rate : 0,
+          5
+        );
 
         html += `
           <div class="winner-box">
             <div class="winner-head">
               ${renderCardArt(bestOwned, true)}
               <div class="winner-title-wrap">
-                <div class="winner-label">✅ 你皮夾裡最推刷這張</div>
+                <div class="winner-label">✅ 皮夾內最高回饋</div>
                 <div class="winner-name">${bestOwned.name}</div>
               </div>
               <div class="winner-rate">${r.rate}%</div>
@@ -971,33 +980,42 @@
                 <input type="number" class="custom-spend-input" placeholder="自訂金額" value="${![500,3000,10000].includes(spend) ? spend : ''}" onchange="applyCustomSpend('${mId}', this.value)" />
               </div>
             </div>
-
-            <div class="bar-row">
-              <div class="bar-meta">
-                <span>🏆 ${bestOwned.name} (${r.rate}%)</span>
-                <span>賺 $${winDollar} <span class="earn-badge">多賺 +$${diffDollar}</span></span>
-              </div>
-              <div class="bar-track"><div class="bar-fill fill-win" style="width:${winWidth}%"></div></div>
-            </div>
-
-            <div class="bar-row">
-              <div class="bar-meta">
-                <span style="color:var(--muted)">若刷 ${loseName} (${loseRate}%)</span>
-                <span style="color:var(--muted)">僅 $${loseDollar}</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill fill-lose" style="width:${loseWidth}%"></div></div>
-            </div>
         `;
 
+        // 依序列出皮夾內第 1 名至第 4 名卡片比較
+        topOwnedList.forEach((card, idx) => {
+          const cr = card.activeRule;
+          const dollar = Math.round(spend * cr.rate / 100);
+          const barW = Math.min(100, Math.round((cr.rate / maxRate) * 100));
+          const isFirst = idx === 0;
+          const rankBadge = isFirst
+            ? `<span class="rank-tag rank-1">第1名</span>`
+            : `<span class="rank-tag rank-other">第${idx + 1}名</span>`;
+          const extraBadge = (isFirst && diffDollar > 0)
+            ? `<span class="earn-badge">多賺 +$${diffDollar}</span>`
+            : '';
+
+          html += `
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-card-label">${rankBadge} ${card.name} (${cr.rate}%)</span>
+                <span style="${isFirst ? '' : 'color:var(--muted)'}">$${dollar}${extraBadge}</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill ${isFirst ? 'fill-win' : 'fill-lose'}" style="width:${barW}%"></div></div>
+            </div>
+          `;
+        });
+
+        // 最後才顯示未持有之建議卡片比較條
         if (bestPromo && bestPromo.activeRule.rate > r.rate) {
           const pr = bestPromo.activeRule;
           const promoDollar = Math.round(spend * pr.rate / 100);
           const promoWidth = Math.min(100, Math.round((pr.rate / maxRate) * 100));
           html += `
-            <div class="bar-row" style="margin-top:9px; padding-top:9px; border-top:1px dashed var(--line);">
+            <div class="bar-row" style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);">
               <div class="bar-meta">
-                <span style="color:#b45309">✨ 若換刷 ${bestPromo.name} (${pr.rate}%)</span>
-                <span style="color:#b45309">可賺 $${promoDollar}</span>
+                <span class="bar-card-label"><span class="rank-tag rank-suggest">未持有參考</span> ${bestPromo.name} (${pr.rate}%)</span>
+                <span style="color:#b45309">$${promoDollar}</span>
               </div>
               <div class="bar-track"><div class="bar-fill fill-promo" style="width:${promoWidth}%"></div></div>
             </div>
@@ -1012,9 +1030,9 @@
         const pr = bestPromo.activeRule;
         html += `
           <div class="promo-strip">
-            <div style="font-size:0.86rem; font-weight:800;">💡 升級神卡：${bestPromo.name}（${pr.rate}%）</div>
-            <div style="font-size:0.78rem; margin-top:3px; line-height:1.4;">${pr.tip}（🏦 ${bestPromo.affiliateBonus}）</div>
-            <a class="promo-btn" href="${bestPromo.affiliateUrl}" target="_blank" rel="noopener noreferrer">前往銀行官網確認 / 申辦 →</a>
+            <div style="font-size:0.86rem; font-weight:800;">📌 其他高回饋卡片參考：${bestPromo.name}（${pr.rate}%）</div>
+            <div style="font-size:0.78rem; margin-top:4px; line-height:1.45; color:var(--muted);">${pr.tip}（🏦 ${bestPromo.affiliateBonus}）</div>
+            <a class="promo-btn" href="${bestPromo.affiliateUrl}" target="_blank" rel="noopener noreferrer">了解此卡詳情 →</a>
           </div>
         `;
       }
